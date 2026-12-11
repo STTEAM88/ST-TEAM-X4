@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X4 • EMERALD CORE</title>
+  <title>ST-TEAM-X4 • ANIME OVERDRIVE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,10 +21,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #020806;
+      background: #04030b;
     }
 
-    #x4BgCanvas {
+    #x4AnimeCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -33,64 +33,55 @@
       pointer-events: none;
     }
 
-    @keyframes emeraldBreath {
-      0%, 100% {
-        opacity: 0.6;
-        transform: scale(1);
-      }
-      40% {
-        opacity: 1;
-        transform: scale(1.03);
-      }
-      75% {
-        opacity: 0.72;
-        transform: scale(0.99);
-      }
-    }
-
-    .x4-bg-aura {
+    .x4-anime-backdrop {
       position: fixed;
-      inset: -8%;
+      inset: 0;
       background:
-        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2), transparent 54%),
-        radial-gradient(circle at 18% 82%, rgba(6, 182, 212, 0.16), transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(52, 211, 153, 0.16), transparent 45%),
-        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+        radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16), transparent 55%),
+        radial-gradient(circle at 18% 20%, rgba(232, 121, 249, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 82%, rgba(250, 204, 21, 0.12), transparent 45%);
       z-index: 2;
       pointer-events: none;
-      animation: emeraldBreath 1.5s ease-in-out infinite;
     }
 
-    @keyframes neonEmeraldGlow {
+    @keyframes hudAura {
       0%, 100% {
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.65), 0 0 34px rgba(6, 182, 212, 0.35);
+        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65)) drop-shadow(0 0 26px rgba(192, 132, 252, 0.35));
       }
       50% {
-        box-shadow: 0 0 28px rgba(52, 211, 153, 0.92), 0 0 48px rgba(34, 211, 238, 0.52);
+        filter: drop-shadow(0 0 22px rgba(232, 121, 249, 0.8)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.6));
       }
     }
 
-    @keyframes flowGrad {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes spinRing {
+    @keyframes coreSpin {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    @keyframes beamMove {
-      0% { top: -18%; opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.9; }
-      100% { top: 112%; opacity: 0; }
+    @keyframes impactShock {
+      0% {
+        transform: scale(0.55);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
     }
 
-    /* Movable Emerald Bubble */
+    @keyframes panelShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-2px, 1px) rotate(-0.4deg); }
+      40% { transform: translate(2px, -1px) rotate(0.4deg); }
+      60% { transform: translate(-1.5px, -1px) rotate(-0.2deg); }
+      80% { transform: translate(1.5px, 1px) rotate(0.2deg); }
+    }
+
+    .blast-active {
+      animation: panelShake 0.32s ease-out;
+    }
+
+    /* Floating Anime Bubble */
     .x4-bubble {
       position: fixed;
       left: 0;
@@ -99,9 +90,8 @@
       height: 64px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #34d399, #06b6d4, #10b981, #a7f3d0);
-      background-size: 260% 260%;
-      animation: flowGrad 2.5s linear infinite, neonEmeraldGlow 2s ease-in-out infinite;
+      background: linear-gradient(135deg, #38bdf8, #e879f9, #facc15);
+      animation: hudAura 1.8s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
@@ -109,29 +99,22 @@
       cursor: pointer;
     }
 
-    .x4-bubble-orbit {
+    .x4-bubble-arc {
       position: absolute;
       inset: -7px;
       border-radius: 50%;
-      background: conic-gradient(
-        from 0deg,
-        rgba(52, 211, 153, 0.95),
-        transparent 35%,
-        rgba(34, 211, 238, 0.9),
-        transparent 75%,
-        rgba(52, 211, 153, 0.95)
-      );
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      background: conic-gradient(from 0deg, #38bdf8, transparent 30%, #e879f9, transparent 65%, #facc15, transparent 90%, #38bdf8);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
       pointer-events: none;
-      animation: spinRing 2.3s linear infinite;
+      animation: coreSpin 2s linear infinite;
     }
 
     .x4-bubble-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #063729, #020806 82%);
+      background: radial-gradient(circle at 30% 25%, #1e1b4b, #05040d 82%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -145,58 +128,64 @@
       display: block;
     }
 
-    /* Movable X4 Panel */
-    .x4-panel {
+    /* Angular Anime HUD Container */
+    .x4-hud-wrap {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(312px, calc(100vw - 16px));
-      border-radius: 19px;
-      padding: 2.5px;
-      background: linear-gradient(145deg, #34d399, #059669, #22d3ee, #10b981);
-      background-size: 280% 280%;
-      animation: flowGrad 3s linear infinite, neonEmeraldGlow 2.3s ease-in-out infinite;
+      width: min(316px, calc(100vw - 16px));
       z-index: 200;
       user-select: none;
       will-change: transform;
+      animation: hudAura 2.2s ease-in-out infinite;
     }
 
-    .x4-panel-body {
+    .x4-hud-border {
+      padding: 2.5px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #e879f9, #facc15);
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+    }
+
+    .x4-hud-core {
       position: relative;
-      background: linear-gradient(165deg, #061712 0%, #030c09 55%, #020705 100%);
-      border-radius: 17px;
-      padding: 11px;
-      color: #ecfdf5;
+      background: linear-gradient(165deg, #0d0b1e 0%, #070612 60%, #04030a 100%);
+      clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
+      padding: 10px 11px 12px;
+      color: #f8fafc;
       overflow: hidden;
     }
 
-    .x4-scan-beam {
+    /* Shockwave Ring on Impact / New Period */
+    .x4-shock-ring {
       position: absolute;
-      left: 0;
-      right: 0;
-      height: 20px;
-      background: linear-gradient(
-        180deg,
-        rgba(52, 211, 153, 0) 0%,
-        rgba(52, 211, 153, 0.25) 48%,
-        rgba(167, 243, 208, 0.72) 50%,
-        rgba(52, 211, 153, 0.25) 52%,
-        rgba(52, 211, 153, 0) 100%
-      );
+      left: 50%;
+      top: 48%;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      margin-top: -55px;
+      border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 20px rgba(232, 121, 249, 0.75);
       pointer-events: none;
-      z-index: 25;
-      animation: beamMove 2.7s linear infinite;
+      opacity: 0;
+      z-index: 30;
     }
 
-    .x4-head {
+    .x4-shock-ring.go {
+      animation: impactShock 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Top Drag Bar */
+    .x4-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.14));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 11px;
-      padding: 6px 8px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(232, 121, 249, 0.16));
+      border-left: 3px solid #38bdf8;
+      border-right: 3px solid #e879f9;
+      padding: 5px 8px;
       margin-bottom: 8px;
       cursor: grab;
       touch-action: none;
@@ -204,7 +193,7 @@
       z-index: 10;
     }
 
-    .x4-head:active {
+    .x4-top-bar:active {
       cursor: grabbing;
     }
 
@@ -215,62 +204,63 @@
       pointer-events: none;
     }
 
-    .x4-mini-holder {
+    .x4-mini-badge {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .x4-mini-orbit {
+    .x4-mini-spin {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #34d399, transparent, #22d3ee, transparent, #34d399);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
-      animation: spinRing 2.4s linear infinite;
+      background: conic-gradient(from 0deg, #38bdf8, transparent, #e879f9, transparent, #38bdf8);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+      animation: coreSpin 2.1s linear infinite;
     }
 
-    .x4-mini-core {
-      width: 28px;
-      height: 28px;
+    .x4-mini-hub {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: #020806;
+      background: #070612;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .x4-title {
+    .x4-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       letter-spacing: 0.6px;
-      color: #6ee7b7;
-      text-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+      color: #7dd3fc;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
     }
 
-    .x4-badge-x4 {
+    .x4-mode-tag {
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 900;
-      color: #a7f3d0;
-      background: rgba(6, 95, 70, 0.45);
-      border: 1px solid rgba(52, 211, 153, 0.7);
+      letter-spacing: 0.7px;
+      color: #f5d0fe;
+      background: rgba(162, 28, 175, 0.35);
+      border: 1px solid rgba(232, 121, 249, 0.65);
       padding: 2px 7px;
-      border-radius: 6px;
+      clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Lock Screen */
-    .x4-lock {
+    /* Lock Gate */
+    .x4-gate {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -279,57 +269,58 @@
       z-index: 10;
     }
 
-    .x4-radar-box {
+    .x4-core-ring {
       position: relative;
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .x4-radar-spin {
+    .x4-core-spinner {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #34d399, transparent 45%, #22d3ee, transparent 85%, #34d399);
+      background: conic-gradient(from 0deg, #38bdf8, transparent 35%, #e879f9, transparent 70%, #facc15, transparent 90%, #38bdf8);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-      animation: spinRing 2.5s linear infinite;
+      animation: coreSpin 1.9s linear infinite;
     }
 
-    .x4-radar-hub {
-      width: 56px;
-      height: 56px;
+    .x4-core-center {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #063729, #020806 82%);
-      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: radial-gradient(circle at 30% 25%, #1e1b4b, #05040d 82%);
+      border: 1px solid rgba(125, 211, 252, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .x4-sec-txt {
+    .x4-gate-label {
       font-family: 'Orbitron', sans-serif;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 900;
-      letter-spacing: 1.3px;
-      color: #a7f3d0;
+      letter-spacing: 1.4px;
+      color: #e879f9;
+      text-shadow: 0 0 10px rgba(232, 121, 249, 0.65);
     }
 
-    .x4-key-box {
+    .x4-input-frame {
       width: 100%;
-      background: #030a07;
-      border: 1.5px solid rgba(52, 211, 153, 0.6);
-      border-radius: 10px;
+      background: #060510;
+      border: 1.5px solid rgba(56, 189, 248, 0.6);
       padding: 2px 10px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    .x4-key-in {
+    .x4-pass-in {
       width: 100%;
       border: none;
       background: transparent;
-      color: #ecfdf5;
+      color: #f8fafc;
       padding: 8px 4px;
       font-size: 11.5px;
       font-weight: 800;
@@ -338,352 +329,362 @@
       outline: none;
     }
 
-    .x4-btn-pair {
+    .x4-action-pair {
       width: 100%;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 7px;
     }
 
-    .x4-btn-main {
+    .x4-btn-surge {
       border: none;
-      border-radius: 10px;
-      padding: 9px;
-      background: linear-gradient(90deg, #10b981, #34d399, #22d3ee);
-      color: #02120c;
+      padding: 9px 10px;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #facc15);
+      color: #060412;
       font-family: 'Orbitron', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
+      letter-spacing: 0.7px;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
       cursor: pointer;
     }
 
-    .x4-btn-sub {
-      border-radius: 10px;
-      padding: 9px;
-      background: #051610;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
+    .x4-btn-ghost {
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 9px 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
       font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
+      clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
       cursor: pointer;
     }
 
     .x4-err {
-      color: #f87171;
+      color: #fb7185;
       font-size: 9.5px;
       font-weight: 800;
       text-align: center;
       min-height: 12px;
     }
 
-    /* Active Signal Dashboard */
-    .x4-signal-box {
+    /* Anime Active Battle HUD */
+    .x4-battle-hud {
       position: relative;
       z-index: 10;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 7px;
     }
 
-    .x4-period-card {
-      width: 100%;
-      background: rgba(3, 14, 10, 0.92);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      border-radius: 11px;
-      padding: 7px 10px;
+    .x4-period-strip {
+      background: rgba(10, 9, 24, 0.92);
+      border-left: 2.5px solid #38bdf8;
+      border-right: 2.5px solid #facc15;
+      padding: 6px 9px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .x4-p-row {
+    .x4-p-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .x4-p-lbl {
+    .x4-p-key {
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 800;
       letter-spacing: 0.8px;
-      color: #6ee7b7;
+      color: #94a3b8;
     }
 
-    .x4-p-now {
+    .x4-p-curr {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 1px;
-      color: #ecfdf5;
+      color: #f8fafc;
     }
 
-    .x4-p-next {
+    .x4-p-nxt {
       font-family: 'Orbitron', sans-serif;
       font-size: 13.5px;
       font-weight: 900;
       letter-spacing: 1px;
-      color: #22d3ee;
-      text-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+      color: #38bdf8;
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
     }
 
-    .x4-main-pick {
+    /* Power Core Orb + Color Aura Tag */
+    .x4-reactor-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.09), rgba(232, 121, 249, 0.1));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 8px 10px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .x4-reactor-ring-box {
+      position: relative;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      background: rgba(4, 18, 13, 0.94);
-      border: 1.5px solid rgba(52, 211, 153, 0.5);
-      border-radius: 12px;
-      width: 100%;
-      padding: 9px 10px;
+      flex-shrink: 0;
     }
 
-    .x4-orb {
-      width: 48px;
-      height: 48px;
+    .x4-reactor-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #ffffff, transparent 45%, #38bdf8, transparent 85%, #ffffff);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+      animation: coreSpin 1.8s linear infinite;
+    }
+
+    .x4-power-orb {
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       font-family: 'Orbitron', sans-serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 900;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      flex-shrink: 0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
-    .orb-green {
+    .p-green {
       background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 65%, #052e16 100%);
-      border: 2px solid #4ade80;
-      box-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.85);
     }
 
-    .orb-red {
+    .p-red {
       background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #450a0a 100%);
-      border: 2px solid #f87171;
-      box-shadow: 0 0 20px rgba(248, 113, 113, 0.8);
+      box-shadow: 0 0 18px rgba(248, 113, 113, 0.85);
     }
 
-    .orb-violet {
-      background: radial-gradient(circle at 30% 25%, #d8b4fe, #9333ea 65%, #2e1065 100%);
-      border: 2px solid #c084fc;
-      box-shadow: 0 0 20px rgba(192, 132, 252, 0.8);
+    .p-violet {
+      background: radial-gradient(circle at 30% 25%, #e879f9, #9333ea 65%, #2e1065 100%);
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.85);
     }
 
-    .x4-pick-info {
+    .x4-color-readout {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: flex-end;
       gap: 4px;
     }
 
-    .x4-pick-sub {
-      font-size: 8.5px;
-      font-weight: 800;
-      color: #6ee7b7;
-      letter-spacing: 0.7px;
-    }
-
-    .x4-col-tag {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 3px 11px;
-      border-radius: 8px;
-      letter-spacing: 0.8px;
-    }
-
-    .t-green {
-      color: #4ade80;
-      background: rgba(20, 83, 45, 0.45);
-      border: 1.5px solid #4ade80;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
-    }
-
-    .t-red {
-      color: #f87171;
-      background: rgba(127, 29, 29, 0.45);
-      border: 1.5px solid #f87171;
-      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
-    }
-
-    .t-violet {
-      color: #e879f9;
-      background: rgba(88, 28, 135, 0.45);
-      border: 1.5px solid #c084fc;
-      box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
-    }
-
-    .x4-meta-strip {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
-      font-weight: 800;
-      color: #a7f3d0;
-      background: rgba(3, 14, 10, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 9px;
-      padding: 5px 10px;
-    }
-
-    .x4-meta-strip strong {
-      color: #ecfdf5;
-      font-size: 11px;
-    }
-
-    .x4-size-pro {
-      width: 100%;
-      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65), rgba(3, 14, 10, 0.98));
-      border: 1.5px solid rgba(52, 211, 153, 0.6);
-      box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
-      border-radius: 11px;
-      padding: 6px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .x4-size-caption {
+    .x4-read-sub {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 800;
-      letter-spacing: 1.1px;
-      color: #6ee7b7;
+      letter-spacing: 0.9px;
+      color: #cbd5e1;
     }
 
-    .x4-size-word {
+    .x4-aura-pill {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 3px 12px;
+      clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+    }
+
+    .a-green {
+      color: #4ade80;
+      background: rgba(20, 83, 45, 0.55);
+      border: 1px solid #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+    }
+
+    .a-red {
+      color: #f87171;
+      background: rgba(127, 29, 29, 0.55);
+      border: 1px solid #f87171;
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
+    }
+
+    .a-violet {
+      color: #f0abfc;
+      background: rgba(112, 26, 117, 0.55);
+      border: 1px solid #e879f9;
+      box-shadow: 0 0 12px rgba(232, 121, 249, 0.45);
+    }
+
+    .x4-telemetry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #cbd5e1;
+      background: rgba(9, 8, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 5px 9px;
+    }
+
+    .x4-telemetry strong {
+      color: #facc15;
+      font-size: 11px;
+    }
+
+    /* Anime Overdrive BIG / SMALL Gauge */
+    .x4-overdrive-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.95), rgba(232, 121, 249, 0.16));
+      border-top: 1.5px solid #38bdf8;
+      border-bottom: 1.5px solid #e879f9;
+      padding: 6px 11px;
+    }
+
+    .x4-od-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    .x4-od-val {
       font-family: 'Orbitron', sans-serif;
       font-size: 15px;
       font-weight: 900;
       letter-spacing: 2px;
-      color: #34d399;
-      text-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+      color: #4ade80;
+      text-shadow: 0 0 12px rgba(74, 222, 128, 0.75);
     }
 
-    .x4-size-word.big {
-      color: #22d3ee;
-      text-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
-    }
-
-    .x4-footer-btns {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 7px;
+    .x4-od-val.big {
+      color: #38bdf8;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
     }
   </style>
 </head>
 <body>
 
-  <canvas id="x4BgCanvas"></canvas>
-  <div class="x4-bg-aura"></div>
+  <canvas id="x4AnimeCanvas"></canvas>
+  <div class="x4-anime-backdrop"></div>
 
   <template id="x4LogoTpl">
     <svg class="x4-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="x4EmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#a7f3d0" />
-          <stop offset="50%" stop-color="#34d399" />
-          <stop offset="100%" stop-color="#22d3ee" />
+        <linearGradient id="x4AnimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" />
+          <stop offset="55%" stop-color="#e879f9" />
+          <stop offset="100%" stop-color="#facc15" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4EmGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
-      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#a7f3d0" />
-      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4EmGrad)" stroke-width="3.2" />
-      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ecfdf5" stroke="url(#x4EmGrad)" stroke-width="1">ST</text>
-      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4EmGrad)">TEAM</text>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4AnimeGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#facc15" />
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4AnimeGrad)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#x4AnimeGrad)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4AnimeGrad)">TEAM</text>
     </svg>
   </template>
 
-  <!-- Movable Emerald Bubble -->
+  <!-- Floating Anime Bubble -->
   <div class="x4-bubble" id="x4Bubble">
-    <div class="x4-bubble-orbit"></div>
+    <div class="x4-bubble-arc"></div>
     <div class="x4-bubble-inner" id="x4BubbleLogo"></div>
   </div>
 
-  <!-- Movable X4 Panel -->
-  <div class="x4-panel" id="x4Panel">
-    <div class="x4-panel-body">
-      <div class="x4-scan-beam"></div>
+  <!-- Movable Anime HUD Panel -->
+  <div class="x4-hud-wrap" id="x4Panel">
+    <div class="x4-hud-border">
+      <div class="x4-hud-core" id="x4HudCore">
+        <div class="x4-shock-ring" id="x4ShockRing"></div>
 
-      <div class="x4-head" id="x4DragHead">
-        <div class="x4-brand">
-          <div class="x4-mini-holder">
-            <div class="x4-mini-orbit"></div>
-            <div class="x4-mini-core" id="x4HeadLogo"></div>
+        <div class="x4-top-bar" id="x4DragHead">
+          <div class="x4-brand">
+            <div class="x4-mini-badge">
+              <div class="x4-mini-spin"></div>
+              <div class="x4-mini-hub" id="x4HeadLogo"></div>
+            </div>
+            <div class="x4-name">ST-TEAM-X4</div>
           </div>
-          <div class="x4-title">ST-TEAM-X4</div>
+          <span class="x4-mode-tag">⚡ ANIME X4</span>
         </div>
-        <span class="x4-badge-x4">● X4 LIVE</span>
+
+        <!-- Lock Gate -->
+        <div id="x4LockView" class="x4-gate">
+          <div class="x4-core-ring">
+            <div class="x4-core-spinner"></div>
+            <div class="x4-core-center" id="x4CoreLogo"></div>
+          </div>
+
+          <div class="x4-gate-label">CORE SEAL • ACCESS KEY</div>
+
+          <div class="x4-input-frame">
+            <input type="password" id="x4PassInput" class="x4-pass-in" placeholder="ENTER ACCESS KEY" />
+          </div>
+
+          <div class="x4-action-pair">
+            <button class="x4-btn-surge" onclick="unlockX4()">UNLEASH</button>
+            <button class="x4-btn-ghost" onclick="toggleX4()">HIDE</button>
+          </div>
+
+          <div class="x4-err" id="x4Err"></div>
+        </div>
+
+        <!-- Active Anime Signal View -->
+        <div id="x4SignalView" class="x4-battle-hud hidden">
+          <div class="x4-period-strip">
+            <div class="x4-p-line">
+              <span class="x4-p-key">PERIOD ID</span>
+              <span class="x4-p-curr" id="x4PeriodNow">1050941</span>
+            </div>
+            <div class="x4-p-line">
+              <span class="x4-p-key">NEXT PERIOD</span>
+              <span class="x4-p-nxt" id="x4PeriodNext">1050942</span>
+            </div>
+          </div>
+
+          <div class="x4-reactor-stage">
+            <div class="x4-reactor-ring-box">
+              <div class="x4-reactor-spin"></div>
+              <div class="x4-power-orb p-green" id="x4PowerOrb">7</div>
+            </div>
+            <div class="x4-color-readout">
+              <span class="x4-read-sub">AURA STRIKE</span>
+              <span class="x4-aura-pill a-green" id="x4AuraTag">GREEN</span>
+            </div>
+          </div>
+
+          <div class="x4-telemetry">
+            <span>30S SYNC: <strong id="x4SecLeft">30s</strong></span>
+            <span>POWER: <strong id="x4PowerTag">95%</strong></span>
+          </div>
+
+          <div class="x4-overdrive-bar">
+            <span class="x4-od-lbl">OVERDRIVE</span>
+            <span class="x4-od-val big" id="x4SizeVal">BIG</span>
+          </div>
+
+          <div class="x4-action-pair">
+            <button class="x4-btn-surge" onclick="triggerBlastSync()">SURGE SYNC</button>
+            <button class="x4-btn-ghost" onclick="toggleX4()">HIDE</button>
+          </div>
+        </div>
+
       </div>
-
-      <!-- Access Key Lock View -->
-      <div id="x4LockView" class="x4-lock">
-        <div class="x4-radar-box">
-          <div class="x4-radar-spin"></div>
-          <div class="x4-radar-hub" id="x4RadarLogo"></div>
-        </div>
-
-        <div class="x4-sec-txt">SECURITY CHECKING</div>
-
-        <div class="x4-key-box">
-          <input type="password" id="x4PassInput" class="x4-key-in" placeholder="ENTER ACCESS KEY" />
-        </div>
-
-        <div class="x4-btn-pair">
-          <button class="x4-btn-main" onclick="unlockX4()">VERIFY</button>
-          <button class="x4-btn-sub" onclick="toggleX4()">HIDE MOD</button>
-        </div>
-
-        <div class="x4-err" id="x4Err"></div>
-      </div>
-
-      <!-- Active Signal View -->
-      <div id="x4SignalView" class="x4-signal-box hidden">
-        <div class="x4-period-card">
-          <div class="x4-p-row">
-            <span class="x4-p-lbl">PERIOD ID</span>
-            <span class="x4-p-now" id="x4PeriodNow">1050941</span>
-          </div>
-          <div class="x4-p-row">
-            <span class="x4-p-lbl">NEXT PERIOD</span>
-            <span class="x4-p-next" id="x4PeriodNext">1050942</span>
-          </div>
-        </div>
-
-        <div class="x4-main-pick">
-          <div class="x4-orb orb-green" id="x4MainOrb">7</div>
-          <div class="x4-pick-info">
-            <span class="x4-pick-sub">SINGLE COLOR PICK</span>
-            <span class="x4-col-tag t-green" id="x4MainColorTag">GREEN</span>
-          </div>
-        </div>
-
-        <div class="x4-meta-strip">
-          <span>30S SYNC: <strong id="x4SecLeft">30s</strong></span>
-          <span>ACC: <strong id="x4AccTag">95%</strong></span>
-        </div>
-
-        <div class="x4-size-pro">
-          <span class="x4-size-caption">ZONE SIGNAL</span>
-          <span class="x4-size-word big" id="x4SizeWord">BIG</span>
-        </div>
-
-        <div class="x4-footer-btns">
-          <button class="x4-btn-main" onclick="syncX4Now()">AUTO SYNC</button>
-          <button class="x4-btn-sub" onclick="toggleX4()">HIDE MOD</button>
-        </div>
-      </div>
-
     </div>
   </div>
 
@@ -704,30 +705,29 @@
       return String(1000000 + (slot % 8999999));
     }
 
-    function getColorData(num) {
+    function getAuraStyle(num) {
       if (num === 0 || num === 5) {
-        return { label: 'VIOLET', orbCls: 'x4-orb orb-violet', tagCls: 'x4-col-tag t-violet' };
+        return { name: 'VIOLET', orb: 'x4-power-orb p-violet', pill: 'x4-aura-pill a-violet' };
       }
       if (num % 2 === 0) {
-        return { label: 'RED', orbCls: 'x4-orb orb-red', tagCls: 'x4-col-tag t-red' };
+        return { name: 'RED', orb: 'x4-power-orb p-red', pill: 'x4-aura-pill a-red' };
       }
-      return { label: 'GREEN', orbCls: 'x4-orb orb-green', tagCls: 'x4-col-tag t-green' };
+      return { name: 'GREEN', orb: 'x4-power-orb p-green', pill: 'x4-aura-pill a-green' };
     }
 
-    function calcX4Signal(slot) {
-      const num = Math.abs((slot * 11 + 5) % 10);
+    function calcAnimeSignal(slot) {
+      const num = Math.abs((slot * 13 + 6) % 10);
       const size = num >= 5 ? 'BIG' : 'SMALL';
-      const acc = 89 + Math.abs((slot * 4) % 8);
-      return { num, size, acc };
+      const power = 89 + Math.abs((slot * 5) % 9);
+      return { num, size, power };
     }
 
-    /* Distinct X4 Background: Emerald Energy Wave & Floating Particles */
-    function startX4Background() {
-      const canvas = document.getElementById('x4BgCanvas');
+    /* Anime Action Speed Lines & Impact Sparks Canvas */
+    function startAnimeCanvas() {
+      const canvas = document.getElementById('x4AnimeCanvas');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0;
-      let phase = 0;
-      let sparks = [];
+      let lines = [];
 
       function resize() {
         w = canvas.width = window.innerWidth;
@@ -737,46 +737,56 @@
       resize();
       window.addEventListener('resize', resize);
 
-      sparks = Array.from({ length: 24 }, () => ({
+      lines = Array.from({ length: 34 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: 1.3 + Math.random() * 2.1,
-        vy: -0.4 - Math.random() * 0.8,
-        alpha: 0.25 + Math.random() * 0.5
+        len: 35 + Math.random() * 85,
+        speed: 5 + Math.random() * 9,
+        alpha: 0.14 + Math.random() * 0.34,
+        hue: Math.random() > 0.5 ? '56, 189, 248' : '232, 121, 249'
       }));
 
       setInterval(() => {
         ctx.clearRect(0, 0, w, h);
-        phase += 0.05;
 
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 14) {
-          const y = h * 0.5 + Math.sin(x * 0.012 + phase) * 38;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(52, 211, 153, 0.2)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
+        for (let i = 0; i < lines.length; i++) {
+          const ln = lines[i];
+          ln.x -= ln.speed * 0.65;
+          ln.y += ln.speed;
 
-        for (let i = 0; i < sparks.length; i++) {
-          const s = sparks[i];
-          s.y += s.vy;
-          if (s.y < -8) {
-            s.y = h + 8;
-            s.x = Math.random() * w;
+          if (ln.y > h + 80 || ln.x < -80) {
+            ln.x = Math.random() * (w + 180);
+            ln.y = -60;
           }
+
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(52, 211, 153, ${s.alpha})`;
-          ctx.fill();
+          ctx.moveTo(ln.x, ln.y);
+          ctx.lineTo(ln.x + ln.len * 0.45, ln.y - ln.len * 0.7);
+          ctx.strokeStyle = `rgba(${ln.hue}, ${ln.alpha})`;
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
         }
-      }, 34);
+      }, 30);
+    }
+
+    function playBlastEffect() {
+      const ring = document.getElementById('x4ShockRing');
+      const core = document.getElementById('x4HudCore');
+      if (ring) {
+        ring.classList.remove('go');
+        void ring.offsetWidth;
+        ring.classList.add('go');
+      }
+      if (core) {
+        core.classList.remove('blast-active');
+        void core.offsetWidth;
+        core.classList.add('blast-active');
+      }
     }
 
     function mountX4Logos() {
       const tpl = document.getElementById('x4LogoTpl');
-      ['x4BubbleLogo', 'x4HeadLogo', 'x4RadarLogo'].forEach(id => {
+      ['x4BubbleLogo', 'x4HeadLogo', 'x4CoreLogo'].forEach(id => {
         const slot = document.getElementById(id);
         if (slot) {
           slot.innerHTML = '';
@@ -801,32 +811,34 @@
       document.getElementById('x4LockView').classList.add('hidden');
       document.getElementById('x4SignalView').classList.remove('hidden');
       lastSlot = -1;
-      syncX4Engine();
+      syncX4Engine(true);
     }
 
-    function renderX4Slot(slot) {
+    function renderX4Slot(slot, playBurst) {
       document.getElementById('x4PeriodNow').textContent = getShortPeriod(slot);
       document.getElementById('x4PeriodNext').textContent = getShortPeriod(slot + 1);
 
-      const d = calcX4Signal(slot);
-      const col = getColorData(d.num);
+      const d = calcAnimeSignal(slot);
+      const aura = getAuraStyle(d.num);
 
-      const orb = document.getElementById('x4MainOrb');
+      const orb = document.getElementById('x4PowerOrb');
       orb.textContent = String(d.num);
-      orb.className = col.orbCls;
+      orb.className = aura.orb;
 
-      const tag = document.getElementById('x4MainColorTag');
-      tag.textContent = col.label;
-      tag.className = col.tagCls;
+      const tag = document.getElementById('x4AuraTag');
+      tag.textContent = aura.name;
+      tag.className = aura.pill;
 
-      document.getElementById('x4AccTag').textContent = `${d.acc}%`;
+      document.getElementById('x4PowerTag').textContent = `${d.power}%`;
 
-      const word = document.getElementById('x4SizeWord');
-      word.textContent = d.size;
-      word.className = d.size === 'BIG' ? 'x4-size-word big' : 'x4-size-word';
+      const od = document.getElementById('x4SizeVal');
+      od.textContent = d.size;
+      od.className = d.size === 'BIG' ? 'x4-od-val big' : 'x4-od-val';
+
+      if (playBurst) playBlastEffect();
     }
 
-    function syncX4Engine() {
+    function syncX4Engine(initial = false) {
       const { slot, rem } = getWorldSlot();
       const secEl = document.getElementById('x4SecLeft');
       if (secEl) {
@@ -834,14 +846,16 @@
       }
 
       if (slot !== lastSlot) {
+        const shouldBurst = !initial && lastSlot !== -1;
         lastSlot = slot;
-        renderX4Slot(slot);
+        renderX4Slot(slot, shouldBurst);
       }
     }
 
-    function syncX4Now() {
+    function triggerBlastSync() {
       lastSlot = -1;
-      syncX4Engine();
+      syncX4Engine(false);
+      playBlastEffect();
     }
 
     function attachDrag(el, handle, onTap) {
@@ -900,7 +914,7 @@
     }
 
     (function initX4() {
-      startX4Background();
+      startAnimeCanvas();
       mountX4Logos();
 
       const bubble = document.getElementById('x4Bubble');
@@ -921,8 +935,8 @@
         document.getElementById('x4SignalView').classList.remove('hidden');
       }
 
-      syncX4Engine();
-      setInterval(syncX4Engine, 1000);
+      syncX4Engine(true);
+      setInterval(() => syncX4Engine(false), 1000);
     })();
   </script>
 </body>
