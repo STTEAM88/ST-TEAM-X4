@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X4 • ANIME OVERDRIVE</title>
+  <title>ST-TEAM-X4 • SHINOBI OVERDRIVE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,10 +21,10 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #04030b;
+      background: #020205;
     }
 
-    #x4AnimeCanvas {
+    #x4ShinobiCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -33,55 +33,78 @@
       pointer-events: none;
     }
 
-    .x4-anime-backdrop {
+    .x4-dark-aura {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.16), transparent 55%),
-        radial-gradient(circle at 18% 20%, rgba(232, 121, 249, 0.14), transparent 45%),
-        radial-gradient(circle at 85% 82%, rgba(250, 204, 21, 0.12), transparent 45%);
+        radial-gradient(circle at 22% 25%, rgba(56, 189, 248, 0.14), transparent 48%),
+        radial-gradient(circle at 78% 72%, rgba(225, 29, 72, 0.14), transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.08), transparent 62%);
       z-index: 2;
       pointer-events: none;
     }
 
-    @keyframes hudAura {
-      0%, 100% {
-        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.65)) drop-shadow(0 0 26px rgba(192, 132, 252, 0.35));
-      }
-      50% {
-        filter: drop-shadow(0 0 22px rgba(232, 121, 249, 0.8)) drop-shadow(0 0 34px rgba(56, 189, 248, 0.6));
-      }
+    /* Anime fight light flash overlay */
+    .x4-fight-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 30% 35%, rgba(56, 189, 248, 0.32), transparent 45%),
+        radial-gradient(circle at 72% 60%, rgba(244, 63, 94, 0.34), transparent 45%),
+        linear-gradient(125deg, transparent 35%, rgba(250, 204, 21, 0.16) 50%, transparent 65%);
     }
 
-    @keyframes coreSpin {
+    @keyframes dhupThapFlash {
+      0% { opacity: 0; transform: scale(0.98); }
+      18% { opacity: 0.95; transform: scale(1.02); }
+      35% { opacity: 0.22; transform: scale(1); }
+      55% { opacity: 0.85; transform: scale(1.015); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    .flash-trigger {
+      animation: dhupThapFlash 0.55s ease-out forwards;
+    }
+
+    /* Panel tremor / shake like anime impact */
+    @keyframes shinobiTremor {
+      0%, 100% { translate: 0 0; rotate: 0deg; }
+      15% { translate: -3px 2px; rotate: -0.7deg; }
+      30% { translate: 3px -2px; rotate: 0.7deg; }
+      45% { translate: -2.5px -1.5px; rotate: -0.4deg; }
+      60% { translate: 2.5px 1.5px; rotate: 0.4deg; }
+      75% { translate: -1.5px 1px; rotate: -0.2deg; }
+    }
+
+    .panel-shake-now {
+      animation: shinobiTremor 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes spinRing {
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
 
-    @keyframes impactShock {
-      0% {
-        transform: scale(0.55);
-        opacity: 0.95;
+    @keyframes scanLineSweep {
+      0% { top: -18%; opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { top: 115%; opacity: 0; }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% {
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.5), 0 0 30px rgba(225, 29, 72, 0.28);
       }
-      100% {
-        transform: scale(1.65);
-        opacity: 0;
+      50% {
+        box-shadow: 0 0 26px rgba(244, 63, 94, 0.68), 0 0 42px rgba(56, 189, 248, 0.52);
       }
     }
 
-    @keyframes panelShake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-2px, 1px) rotate(-0.4deg); }
-      40% { transform: translate(2px, -1px) rotate(0.4deg); }
-      60% { transform: translate(-1.5px, -1px) rotate(-0.2deg); }
-      80% { transform: translate(1.5px, 1px) rotate(0.2deg); }
-    }
-
-    .blast-active {
-      animation: panelShake 0.32s ease-out;
-    }
-
-    /* Floating Anime Bubble */
+    /* Floating Bubble */
     .x4-bubble {
       position: fixed;
       left: 0;
@@ -90,8 +113,8 @@
       height: 64px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, #38bdf8, #e879f9, #facc15);
-      animation: hudAura 1.8s ease-in-out infinite;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #f43f5e, #facc15);
+      animation: auraPulse 2s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
@@ -99,22 +122,22 @@
       cursor: pointer;
     }
 
-    .x4-bubble-arc {
+    .x4-bubble-ring {
       position: absolute;
       inset: -7px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #38bdf8, transparent 30%, #e879f9, transparent 65%, #facc15, transparent 90%, #38bdf8);
+      background: conic-gradient(from 0deg, #38bdf8, transparent 32%, #f43f5e, transparent 68%, #facc15, transparent 90%, #38bdf8);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
       pointer-events: none;
-      animation: coreSpin 2s linear infinite;
+      animation: spinRing 2.2s linear infinite;
     }
 
     .x4-bubble-inner {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #1e1b4b, #05040d 82%);
+      background: radial-gradient(circle at 30% 25%, #18132c, #030307 84%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -128,63 +151,59 @@
       display: block;
     }
 
-    /* Angular Anime HUD Container */
-    .x4-hud-wrap {
+    /* Movable Dark Shinobi HUD */
+    .x4-panel-outer {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(316px, calc(100vw - 16px));
+      width: min(314px, calc(100vw - 16px));
       z-index: 200;
       user-select: none;
       will-change: transform;
-      animation: hudAura 2.2s ease-in-out infinite;
     }
 
-    .x4-hud-border {
+    .x4-panel-frame {
       padding: 2.5px;
-      background: linear-gradient(135deg, #38bdf8, #818cf8, #e879f9, #facc15);
+      background: linear-gradient(140deg, #38bdf8, #9333ea, #f43f5e, #facc15);
       clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+      animation: auraPulse 2.4s ease-in-out infinite;
     }
 
-    .x4-hud-core {
+    .x4-panel-body {
       position: relative;
-      background: linear-gradient(165deg, #0d0b1e 0%, #070612 60%, #04030a 100%);
+      background: linear-gradient(170deg, #090812 0%, #05050a 60%, #020205 100%);
       clip-path: polygon(13px 0, calc(100% - 13px) 0, 100% 13px, 100% calc(100% - 13px), calc(100% - 13px) 100%, 13px 100%, 0 calc(100% - 13px), 0 13px);
       padding: 10px 11px 12px;
       color: #f8fafc;
       overflow: hidden;
     }
 
-    /* Shockwave Ring on Impact / New Period */
-    .x4-shock-ring {
+    .x4-scan-sweep {
       position: absolute;
-      left: 50%;
-      top: 48%;
-      width: 110px;
-      height: 110px;
-      margin-left: -55px;
-      margin-top: -55px;
-      border-radius: 50%;
-      border: 3px solid rgba(56, 189, 248, 0.85);
-      box-shadow: 0 0 20px rgba(232, 121, 249, 0.75);
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(
+        180deg,
+        rgba(56, 189, 248, 0) 0%,
+        rgba(56, 189, 248, 0.18) 48%,
+        rgba(244, 63, 94, 0.55) 50%,
+        rgba(56, 189, 248, 0.18) 52%,
+        rgba(56, 189, 248, 0) 100%
+      );
       pointer-events: none;
-      opacity: 0;
-      z-index: 30;
+      z-index: 20;
+      animation: scanLineSweep 3s linear infinite;
     }
 
-    .x4-shock-ring.go {
-      animation: impactShock 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Top Drag Bar */
-    .x4-top-bar {
+    .x4-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(232, 121, 249, 0.16));
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(244, 63, 94, 0.14));
       border-left: 3px solid #38bdf8;
-      border-right: 3px solid #e879f9;
+      border-right: 3px solid #f43f5e;
       padding: 5px 8px;
       margin-bottom: 8px;
       cursor: grab;
@@ -193,7 +212,7 @@
       z-index: 10;
     }
 
-    .x4-top-bar:active {
+    .x4-head:active {
       cursor: grabbing;
     }
 
@@ -204,7 +223,7 @@
       pointer-events: none;
     }
 
-    .x4-mini-badge {
+    .x4-mini-ring-box {
       position: relative;
       width: 32px;
       height: 32px;
@@ -218,39 +237,38 @@
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #38bdf8, transparent, #e879f9, transparent, #38bdf8);
+      background: conic-gradient(from 0deg, #38bdf8, transparent, #f43f5e, transparent, #38bdf8);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-      animation: coreSpin 2.1s linear infinite;
+      animation: spinRing 2s linear infinite;
     }
 
-    .x4-mini-hub {
+    .x4-mini-core {
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: #070612;
+      background: #05050a;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .x4-name {
+    .x4-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 10.5px;
       font-weight: 900;
       letter-spacing: 0.6px;
-      color: #7dd3fc;
-      text-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+      color: #f8fafc;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
     }
 
-    .x4-mode-tag {
+    .x4-tag-shinobi {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 900;
-      letter-spacing: 0.7px;
-      color: #f5d0fe;
-      background: rgba(162, 28, 175, 0.35);
-      border: 1px solid rgba(232, 121, 249, 0.65);
+      color: #fda4af;
+      background: rgba(159, 18, 57, 0.35);
+      border: 1px solid rgba(244, 63, 94, 0.65);
       padding: 2px 7px;
       clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
     }
@@ -260,7 +278,7 @@
     }
 
     /* Lock Gate */
-    .x4-gate {
+    .x4-lock {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -269,7 +287,7 @@
       z-index: 10;
     }
 
-    .x4-core-ring {
+    .x4-lock-ring {
       position: relative;
       width: 74px;
       height: 74px;
@@ -278,45 +296,44 @@
       justify-content: center;
     }
 
-    .x4-core-spinner {
+    .x4-lock-spin {
       position: absolute;
       inset: 0;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #38bdf8, transparent 35%, #e879f9, transparent 70%, #facc15, transparent 90%, #38bdf8);
+      background: conic-gradient(from 0deg, #38bdf8, transparent 35%, #f43f5e, transparent 70%, #facc15, transparent 90%, #38bdf8);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
-      animation: coreSpin 1.9s linear infinite;
+      animation: spinRing 2s linear infinite;
     }
 
-    .x4-core-center {
+    .x4-lock-core {
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #1e1b4b, #05040d 82%);
-      border: 1px solid rgba(125, 211, 252, 0.55);
+      background: radial-gradient(circle at 30% 25%, #18132c, #030307 84%);
+      border: 1px solid rgba(244, 63, 94, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .x4-gate-label {
+    .x4-lock-sub {
       font-family: 'Orbitron', sans-serif;
       font-size: 9px;
       font-weight: 900;
-      letter-spacing: 1.4px;
-      color: #e879f9;
-      text-shadow: 0 0 10px rgba(232, 121, 249, 0.65);
+      letter-spacing: 1.3px;
+      color: #38bdf8;
     }
 
-    .x4-input-frame {
+    .x4-key-box {
       width: 100%;
-      background: #060510;
-      border: 1.5px solid rgba(56, 189, 248, 0.6);
+      background: #040409;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
       padding: 2px 10px;
       clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
     }
 
-    .x4-pass-in {
+    .x4-key-in {
       width: 100%;
       border: none;
       background: transparent;
@@ -329,18 +346,18 @@
       outline: none;
     }
 
-    .x4-action-pair {
+    .x4-btn-row {
       width: 100%;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
       gap: 7px;
     }
 
-    .x4-btn-surge {
+    .x4-btn-blast {
       border: none;
       padding: 9px 10px;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #facc15);
-      color: #060412;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
+      color: #ffffff;
       font-family: 'Orbitron', sans-serif;
       font-size: 9.5px;
       font-weight: 900;
@@ -349,8 +366,8 @@
       cursor: pointer;
     }
 
-    .x4-btn-ghost {
-      border: 1px solid rgba(148, 163, 184, 0.45);
+    .x4-btn-dark {
+      border: 1px solid rgba(148, 163, 184, 0.4);
       padding: 9px 8px;
       background: rgba(15, 23, 42, 0.85);
       color: #e2e8f0;
@@ -369,8 +386,8 @@
       min-height: 12px;
     }
 
-    /* Anime Active Battle HUD */
-    .x4-battle-hud {
+    /* Unlocked Shinobi Signal View */
+    .x4-signal-view {
       position: relative;
       z-index: 10;
       display: flex;
@@ -378,23 +395,23 @@
       gap: 7px;
     }
 
-    .x4-period-strip {
-      background: rgba(10, 9, 24, 0.92);
+    .x4-period-box {
+      background: rgba(6, 6, 14, 0.94);
       border-left: 2.5px solid #38bdf8;
-      border-right: 2.5px solid #facc15;
+      border-right: 2.5px solid #f43f5e;
       padding: 6px 9px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .x4-p-line {
+    .x4-p-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .x4-p-key {
+    .x4-p-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 800;
@@ -402,7 +419,7 @@
       color: #94a3b8;
     }
 
-    .x4-p-curr {
+    .x4-p-now {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
@@ -410,7 +427,7 @@
       color: #f8fafc;
     }
 
-    .x4-p-nxt {
+    .x4-p-next {
       font-family: 'Orbitron', sans-serif;
       font-size: 13.5px;
       font-weight: 900;
@@ -419,19 +436,18 @@
       text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
     }
 
-    /* Power Core Orb + Color Aura Tag */
-    .x4-reactor-stage {
+    .x4-core-pick {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.09), rgba(232, 121, 249, 0.1));
-      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(8, 8, 18, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.32);
       padding: 8px 10px;
       clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
     }
 
-    .x4-reactor-ring-box {
+    .x4-orb-wrap {
       position: relative;
       width: 54px;
       height: 54px;
@@ -441,17 +457,17 @@
       flex-shrink: 0;
     }
 
-    .x4-reactor-spin {
+    .x4-orb-spin {
       position: absolute;
       inset: 0;
       border-radius: 50%;
       background: conic-gradient(from 0deg, #ffffff, transparent 45%, #38bdf8, transparent 85%, #ffffff);
       -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
       mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
-      animation: coreSpin 1.8s linear infinite;
+      animation: spinRing 1.9s linear infinite;
     }
 
-    .x4-power-orb {
+    .x4-orb {
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -465,22 +481,22 @@
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
-    .p-green {
+    .o-green {
       background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 65%, #052e16 100%);
       box-shadow: 0 0 18px rgba(74, 222, 128, 0.85);
     }
 
-    .p-red {
+    .o-red {
       background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #450a0a 100%);
       box-shadow: 0 0 18px rgba(248, 113, 113, 0.85);
     }
 
-    .p-violet {
+    .o-violet {
       background: radial-gradient(circle at 30% 25%, #e879f9, #9333ea 65%, #2e1065 100%);
       box-shadow: 0 0 18px rgba(232, 121, 249, 0.85);
     }
 
-    .x4-color-readout {
+    .x4-pick-side {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -488,7 +504,7 @@
       gap: 4px;
     }
 
-    .x4-read-sub {
+    .x4-pick-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 800;
@@ -496,7 +512,7 @@
       color: #cbd5e1;
     }
 
-    .x4-aura-pill {
+    .x4-col-pill {
       font-family: 'Orbitron', sans-serif;
       font-size: 13px;
       font-weight: 900;
@@ -505,28 +521,25 @@
       clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
     }
 
-    .a-green {
+    .pill-green {
       color: #4ade80;
       background: rgba(20, 83, 45, 0.55);
       border: 1px solid #4ade80;
-      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
     }
 
-    .a-red {
+    .pill-red {
       color: #f87171;
       background: rgba(127, 29, 29, 0.55);
       border: 1px solid #f87171;
-      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
     }
 
-    .a-violet {
+    .pill-violet {
       color: #f0abfc;
       background: rgba(112, 26, 117, 0.55);
       border: 1px solid #e879f9;
-      box-shadow: 0 0 12px rgba(232, 121, 249, 0.45);
     }
 
-    .x4-telemetry {
+    .x4-meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -534,28 +547,27 @@
       font-size: 8.5px;
       font-weight: 800;
       color: #cbd5e1;
-      background: rgba(9, 8, 22, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(6, 6, 14, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.25);
       padding: 5px 9px;
     }
 
-    .x4-telemetry strong {
+    .x4-meta-bar strong {
       color: #facc15;
       font-size: 11px;
     }
 
-    /* Anime Overdrive BIG / SMALL Gauge */
-    .x4-overdrive-bar {
+    .x4-size-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.95), rgba(232, 121, 249, 0.16));
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(10, 10, 20, 0.96), rgba(244, 63, 94, 0.14));
       border-top: 1.5px solid #38bdf8;
-      border-bottom: 1.5px solid #e879f9;
+      border-bottom: 1.5px solid #f43f5e;
       padding: 6px 11px;
     }
 
-    .x4-od-lbl {
+    .x4-size-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 900;
@@ -563,7 +575,7 @@
       color: #94a3b8;
     }
 
-    .x4-od-val {
+    .x4-size-val {
       font-family: 'Orbitron', sans-serif;
       font-size: 15px;
       font-weight: 900;
@@ -572,7 +584,7 @@
       text-shadow: 0 0 12px rgba(74, 222, 128, 0.75);
     }
 
-    .x4-od-val.big {
+    .x4-size-val.big {
       color: #38bdf8;
       text-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
     }
@@ -580,107 +592,108 @@
 </head>
 <body>
 
-  <canvas id="x4AnimeCanvas"></canvas>
-  <div class="x4-anime-backdrop"></div>
+  <canvas id="x4ShinobiCanvas"></canvas>
+  <div class="x4-dark-aura"></div>
+  <div class="x4-fight-flash" id="x4FightFlash"></div>
 
   <template id="x4LogoTpl">
     <svg class="x4-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="x4AnimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="x4ShinobiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#38bdf8" />
-          <stop offset="55%" stop-color="#e879f9" />
-          <stop offset="100%" stop-color="#facc15" />
+          <stop offset="50%" stop-color="#e879f9" />
+          <stop offset="100%" stop-color="#f43f5e" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4AnimeGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4ShinobiGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
       <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#facc15" />
-      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4AnimeGrad)" stroke-width="3.2" />
-      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#x4AnimeGrad)" stroke-width="1">ST</text>
-      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4AnimeGrad)">TEAM</text>
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4ShinobiGrad)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ffffff" stroke="url(#x4ShinobiGrad)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4ShinobiGrad)">TEAM</text>
     </svg>
   </template>
 
-  <!-- Floating Anime Bubble -->
+  <!-- Movable Bubble -->
   <div class="x4-bubble" id="x4Bubble">
-    <div class="x4-bubble-arc"></div>
+    <div class="x4-bubble-ring"></div>
     <div class="x4-bubble-inner" id="x4BubbleLogo"></div>
   </div>
 
-  <!-- Movable Anime HUD Panel -->
-  <div class="x4-hud-wrap" id="x4Panel">
-    <div class="x4-hud-border">
-      <div class="x4-hud-core" id="x4HudCore">
-        <div class="x4-shock-ring" id="x4ShockRing"></div>
+  <!-- Movable Dark Anime HUD -->
+  <div class="x4-panel-outer" id="x4Panel">
+    <div class="x4-panel-frame" id="x4FrameShake">
+      <div class="x4-panel-body">
+        <div class="x4-scan-sweep"></div>
 
-        <div class="x4-top-bar" id="x4DragHead">
+        <div class="x4-head" id="x4DragHead">
           <div class="x4-brand">
-            <div class="x4-mini-badge">
+            <div class="x4-mini-ring-box">
               <div class="x4-mini-spin"></div>
-              <div class="x4-mini-hub" id="x4HeadLogo"></div>
+              <div class="x4-mini-core" id="x4HeadLogo"></div>
             </div>
-            <div class="x4-name">ST-TEAM-X4</div>
+            <div class="x4-title">ST-TEAM-X4</div>
           </div>
-          <span class="x4-mode-tag">⚡ ANIME X4</span>
+          <span class="x4-tag-shinobi">⚔ SHINOBI</span>
         </div>
 
         <!-- Lock Gate -->
-        <div id="x4LockView" class="x4-gate">
-          <div class="x4-core-ring">
-            <div class="x4-core-spinner"></div>
-            <div class="x4-core-center" id="x4CoreLogo"></div>
+        <div id="x4LockView" class="x4-lock">
+          <div class="x4-lock-ring">
+            <div class="x4-lock-spin"></div>
+            <div class="x4-lock-core" id="x4CoreLogo"></div>
           </div>
 
-          <div class="x4-gate-label">CORE SEAL • ACCESS KEY</div>
+          <div class="x4-lock-sub">SHINOBI SEAL • ACCESS KEY</div>
 
-          <div class="x4-input-frame">
-            <input type="password" id="x4PassInput" class="x4-pass-in" placeholder="ENTER ACCESS KEY" />
+          <div class="x4-key-box">
+            <input type="password" id="x4PassInput" class="x4-key-in" placeholder="ENTER ACCESS KEY" />
           </div>
 
-          <div class="x4-action-pair">
-            <button class="x4-btn-surge" onclick="unlockX4()">UNLEASH</button>
-            <button class="x4-btn-ghost" onclick="toggleX4()">HIDE</button>
+          <div class="x4-btn-row">
+            <button class="x4-btn-blast" onclick="unlockX4()">UNLEASH</button>
+            <button class="x4-btn-dark" onclick="toggleX4()">HIDE</button>
           </div>
 
           <div class="x4-err" id="x4Err"></div>
         </div>
 
-        <!-- Active Anime Signal View -->
-        <div id="x4SignalView" class="x4-battle-hud hidden">
-          <div class="x4-period-strip">
-            <div class="x4-p-line">
-              <span class="x4-p-key">PERIOD ID</span>
-              <span class="x4-p-curr" id="x4PeriodNow">1050941</span>
+        <!-- Active Signal View -->
+        <div id="x4SignalView" class="x4-signal-view hidden">
+          <div class="x4-period-box">
+            <div class="x4-p-row">
+              <span class="x4-p-lbl">PERIOD ID</span>
+              <span class="x4-p-now" id="x4PeriodNow">1050941</span>
             </div>
-            <div class="x4-p-line">
-              <span class="x4-p-key">NEXT PERIOD</span>
-              <span class="x4-p-nxt" id="x4PeriodNext">1050942</span>
-            </div>
-          </div>
-
-          <div class="x4-reactor-stage">
-            <div class="x4-reactor-ring-box">
-              <div class="x4-reactor-spin"></div>
-              <div class="x4-power-orb p-green" id="x4PowerOrb">7</div>
-            </div>
-            <div class="x4-color-readout">
-              <span class="x4-read-sub">AURA STRIKE</span>
-              <span class="x4-aura-pill a-green" id="x4AuraTag">GREEN</span>
+            <div class="x4-p-row">
+              <span class="x4-p-lbl">NEXT PERIOD</span>
+              <span class="x4-p-next" id="x4PeriodNext">1050942</span>
             </div>
           </div>
 
-          <div class="x4-telemetry">
+          <div class="x4-core-pick">
+            <div class="x4-orb-wrap">
+              <div class="x4-orb-spin"></div>
+              <div class="x4-orb o-red" id="x4MainOrb">6</div>
+            </div>
+            <div class="x4-pick-side">
+              <span class="x4-pick-lbl">CHAKRA STRIKE</span>
+              <span class="x4-col-pill pill-red" id="x4MainColorTag">RED</span>
+            </div>
+          </div>
+
+          <div class="x4-meta-bar">
             <span>30S SYNC: <strong id="x4SecLeft">30s</strong></span>
-            <span>POWER: <strong id="x4PowerTag">95%</strong></span>
+            <span>POWER: <strong id="x4PowerTag">92%</strong></span>
           </div>
 
-          <div class="x4-overdrive-bar">
-            <span class="x4-od-lbl">OVERDRIVE</span>
-            <span class="x4-od-val big" id="x4SizeVal">BIG</span>
+          <div class="x4-size-box">
+            <span class="x4-size-lbl">MODE SIGNAL</span>
+            <span class="x4-size-val big" id="x4SizeVal">BIG</span>
           </div>
 
-          <div class="x4-action-pair">
-            <button class="x4-btn-surge" onclick="triggerBlastSync()">SURGE SYNC</button>
-            <button class="x4-btn-ghost" onclick="toggleX4()">HIDE</button>
+          <div class="x4-btn-row">
+            <button class="x4-btn-blast" onclick="triggerShinobiImpact()">BLAST SYNC</button>
+            <button class="x4-btn-dark" onclick="toggleX4()">HIDE</button>
           </div>
         </div>
 
@@ -705,29 +718,48 @@
       return String(1000000 + (slot % 8999999));
     }
 
-    function getAuraStyle(num) {
+    function getColorStyle(num) {
       if (num === 0 || num === 5) {
-        return { name: 'VIOLET', orb: 'x4-power-orb p-violet', pill: 'x4-aura-pill a-violet' };
+        return { name: 'VIOLET', orb: 'x4-orb o-violet', pill: 'x4-col-pill pill-violet' };
       }
       if (num % 2 === 0) {
-        return { name: 'RED', orb: 'x4-power-orb p-red', pill: 'x4-aura-pill a-red' };
+        return { name: 'RED', orb: 'x4-orb o-red', pill: 'x4-col-pill pill-red' };
       }
-      return { name: 'GREEN', orb: 'x4-power-orb p-green', pill: 'x4-aura-pill a-green' };
+      return { name: 'GREEN', orb: 'x4-orb o-green', pill: 'x4-col-pill pill-green' };
     }
 
-    function calcAnimeSignal(slot) {
+    function calcX4Signal(slot) {
       const num = Math.abs((slot * 13 + 6) % 10);
       const size = num >= 5 ? 'BIG' : 'SMALL';
       const power = 89 + Math.abs((slot * 5) % 9);
       return { num, size, power };
     }
 
-    /* Anime Action Speed Lines & Impact Sparks Canvas */
-    function startAnimeCanvas() {
-      const canvas = document.getElementById('x4AnimeCanvas');
+    /* Dhup-Thap Anime Flash + Panel Tremor */
+    function triggerShinobiImpact() {
+      const flash = document.getElementById('x4FightFlash');
+      const frame = document.getElementById('x4FrameShake');
+
+      if (flash) {
+        flash.classList.remove('flash-trigger');
+        void flash.offsetWidth;
+        flash.classList.add('flash-trigger');
+      }
+
+      if (frame) {
+        frame.classList.remove('panel-shake-now');
+        void frame.offsetWidth;
+        frame.classList.add('panel-shake-now');
+      }
+    }
+
+    /* Periodic Anime Clash Lights & Speed Streaks */
+    function startShinobiCanvas() {
+      const canvas = document.getElementById('x4ShinobiCanvas');
       const ctx = canvas.getContext('2d');
       let w = 0, h = 0;
-      let lines = [];
+      let streaks = [];
+      let tick = 0;
 
       function resize() {
         w = canvas.width = window.innerWidth;
@@ -737,51 +769,42 @@
       resize();
       window.addEventListener('resize', resize);
 
-      lines = Array.from({ length: 34 }, () => ({
+      streaks = Array.from({ length: 30 }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        len: 35 + Math.random() * 85,
-        speed: 5 + Math.random() * 9,
-        alpha: 0.14 + Math.random() * 0.34,
-        hue: Math.random() > 0.5 ? '56, 189, 248' : '232, 121, 249'
+        len: 35 + Math.random() * 80,
+        speed: 6 + Math.random() * 9,
+        alpha: 0.12 + Math.random() * 0.28,
+        rgb: Math.random() > 0.5 ? '56, 189, 248' : '244, 63, 94'
       }));
 
       setInterval(() => {
         ctx.clearRect(0, 0, w, h);
+        tick++;
 
-        for (let i = 0; i < lines.length; i++) {
-          const ln = lines[i];
-          ln.x -= ln.speed * 0.65;
-          ln.y += ln.speed;
+        // Periodic anime battle clash burst every ~3.2s
+        if (tick % 105 === 0) {
+          triggerShinobiImpact();
+        }
 
-          if (ln.y > h + 80 || ln.x < -80) {
-            ln.x = Math.random() * (w + 180);
-            ln.y = -60;
+        for (let i = 0; i < streaks.length; i++) {
+          const s = streaks[i];
+          s.x -= s.speed * 0.6;
+          s.y += s.speed;
+
+          if (s.y > h + 80 || s.x < -80) {
+            s.x = Math.random() * (w + 160);
+            s.y = -60;
           }
 
           ctx.beginPath();
-          ctx.moveTo(ln.x, ln.y);
-          ctx.lineTo(ln.x + ln.len * 0.45, ln.y - ln.len * 0.7);
-          ctx.strokeStyle = `rgba(${ln.hue}, ${ln.alpha})`;
-          ctx.lineWidth = 1.6;
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x + s.len * 0.45, s.y - s.len * 0.7);
+          ctx.strokeStyle = `rgba(${s.rgb}, ${s.alpha})`;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
         }
       }, 30);
-    }
-
-    function playBlastEffect() {
-      const ring = document.getElementById('x4ShockRing');
-      const core = document.getElementById('x4HudCore');
-      if (ring) {
-        ring.classList.remove('go');
-        void ring.offsetWidth;
-        ring.classList.add('go');
-      }
-      if (core) {
-        core.classList.remove('blast-active');
-        void core.offsetWidth;
-        core.classList.add('blast-active');
-      }
     }
 
     function mountX4Logos() {
@@ -814,28 +837,28 @@
       syncX4Engine(true);
     }
 
-    function renderX4Slot(slot, playBurst) {
+    function renderX4Slot(slot, doImpact) {
       document.getElementById('x4PeriodNow').textContent = getShortPeriod(slot);
       document.getElementById('x4PeriodNext').textContent = getShortPeriod(slot + 1);
 
-      const d = calcAnimeSignal(slot);
-      const aura = getAuraStyle(d.num);
+      const d = calcX4Signal(slot);
+      const col = getColorStyle(d.num);
 
-      const orb = document.getElementById('x4PowerOrb');
+      const orb = document.getElementById('x4MainOrb');
       orb.textContent = String(d.num);
-      orb.className = aura.orb;
+      orb.className = col.orb;
 
-      const tag = document.getElementById('x4AuraTag');
-      tag.textContent = aura.name;
-      tag.className = aura.pill;
+      const tag = document.getElementById('x4MainColorTag');
+      tag.textContent = col.name;
+      tag.className = col.pill;
 
       document.getElementById('x4PowerTag').textContent = `${d.power}%`;
 
-      const od = document.getElementById('x4SizeVal');
-      od.textContent = d.size;
-      od.className = d.size === 'BIG' ? 'x4-od-val big' : 'x4-od-val';
+      const sv = document.getElementById('x4SizeVal');
+      sv.textContent = d.size;
+      sv.className = d.size === 'BIG' ? 'x4-size-val big' : 'x4-size-val';
 
-      if (playBurst) playBlastEffect();
+      if (doImpact) triggerShinobiImpact();
     }
 
     function syncX4Engine(initial = false) {
@@ -846,16 +869,10 @@
       }
 
       if (slot !== lastSlot) {
-        const shouldBurst = !initial && lastSlot !== -1;
+        const doImpact = !initial && lastSlot !== -1;
         lastSlot = slot;
-        renderX4Slot(slot, shouldBurst);
+        renderX4Slot(slot, doImpact);
       }
-    }
-
-    function triggerBlastSync() {
-      lastSlot = -1;
-      syncX4Engine(false);
-      playBlastEffect();
     }
 
     function attachDrag(el, handle, onTap) {
@@ -914,7 +931,7 @@
     }
 
     (function initX4() {
-      startAnimeCanvas();
+      startShinobiCanvas();
       mountX4Logos();
 
       const bubble = document.getElementById('x4Bubble');
