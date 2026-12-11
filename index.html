@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST-TEAM-X4 • EMERALD PANEL</title>
+  <title>ST-TEAM-X4 • GREEN QUAKE PANEL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -21,59 +21,59 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #020805;
+      background: #020704;
     }
 
-    /* Dark Green Neon Background matching reference */
-    .x4-green-bg {
+    .x4-bg {
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.18), transparent 55%),
-        radial-gradient(circle at 18% 80%, rgba(5, 150, 105, 0.14), transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(52, 211, 153, 0.12), transparent 45%),
-        linear-gradient(180deg, #030b07 0%, #020604 100%);
+        radial-gradient(circle at 50% 30%, rgba(16, 185, 129, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(5, 150, 105, 0.16), transparent 45%),
+        linear-gradient(180deg, #030d08 0%, #020604 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    @keyframes emeraldPulse {
+    /* Real Earthquake Shake every 2.5s */
+    @keyframes realQuake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      6%  { transform: translate3d(-8px, 5px, 0) rotate(-1.6deg); }
+      12% { transform: translate3d(8px, -5px, 0) rotate(1.6deg); }
+      18% { transform: translate3d(-7px, -4px, 0) rotate(-1.4deg); }
+      24% { transform: translate3d(7px, 4px, 0) rotate(1.4deg); }
+      30% { transform: translate3d(-6px, 3px, 0) rotate(-1deg); }
+      36% { transform: translate3d(6px, -3px, 0) rotate(1deg); }
+      42% { transform: translate3d(-4px, 2px, 0) rotate(-0.7deg); }
+      48% { transform: translate3d(4px, -2px, 0) rotate(0.7deg); }
+      56% { transform: translate3d(-2px, 1px, 0) rotate(-0.3deg); }
+      64% { transform: translate3d(2px, -1px, 0) rotate(0.3deg); }
+    }
+
+    .quake-now {
+      animation: realQuake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes greenNeonGlow {
       0%, 100% {
-        box-shadow: 0 0 18px rgba(16, 185, 129, 0.45), 0 0 36px rgba(16, 185, 129, 0.2);
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.5), 0 0 36px rgba(16, 185, 129, 0.22);
       }
       50% {
-        box-shadow: 0 0 26px rgba(52, 211, 153, 0.72), 0 0 48px rgba(16, 185, 129, 0.35);
+        box-shadow: 0 0 28px rgba(52, 211, 153, 0.78), 0 0 48px rgba(16, 185, 129, 0.36);
       }
     }
 
-    /* Strong Earthquake Shake every ~2.5s */
-    @keyframes earthQuake {
-      0%, 100% { translate: 0 0; rotate: 0deg; }
-      8%  { translate: -6px 4px; rotate: -1.3deg; }
-      16% { translate: 6px -4px; rotate: 1.3deg; }
-      24% { translate: -6px -3px; rotate: -1.1deg; }
-      32% { translate: 5px 3px; rotate: 1deg; }
-      40% { translate: -4px 2px; rotate: -0.8deg; }
-      48% { translate: 4px -2px; rotate: 0.7deg; }
-      56% { translate: -3px -1px; rotate: -0.4deg; }
-      64% { translate: 2px 1px; rotate: 0.2deg; }
-    }
-
-    .quake-shake {
-      animation: earthQuake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-
-    /* Floating ST TEAM Bubble */
+    /* Floating Bubble */
     .x4-bubble {
       position: fixed;
       left: 0;
       top: 0;
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(145deg, #34d399, #059669, #10b981);
-      animation: emeraldPulse 2.4s ease-in-out infinite;
+      animation: greenNeonGlow 2.4s ease-in-out infinite;
       z-index: 300;
       touch-action: none;
       user-select: none;
@@ -81,7 +81,7 @@
       cursor: pointer;
     }
 
-    .x4-bubble-inner {
+    .x4-bubble-in {
       width: 100%;
       height: 100%;
       border-radius: 50%;
@@ -99,42 +99,44 @@
       display: block;
     }
 
-    /* Movable Green Trading-Style Color Panel */
-    .x4-panel-outer {
+    /* Drag position holder */
+    .x4-drag-shell {
       position: fixed;
       left: 0;
       top: 0;
-      width: min(322px, calc(100vw - 16px));
+      width: min(324px, calc(100vw - 16px));
       z-index: 200;
       user-select: none;
       will-change: transform;
     }
 
-    .x4-panel-card {
-      background: linear-gradient(175deg, rgba(10, 28, 20, 0.96) 0%, rgba(4, 12, 8, 0.98) 55%, rgba(2, 7, 5, 0.99) 100%);
-      border: 1.5px solid rgba(52, 211, 153, 0.65);
-      border-radius: 20px;
+    /* Quake animation holder (separate from drag transform) */
+    .x4-quake-box {
+      width: 100%;
+      background: linear-gradient(175deg, rgba(11, 31, 22, 0.96) 0%, rgba(4, 13, 9, 0.98) 58%, rgba(2, 7, 5, 0.99) 100%);
+      border: 1.5px solid rgba(52, 211, 153, 0.72);
+      border-radius: 22px;
       padding: 12px;
       color: #ecfdf5;
-      animation: emeraldPulse 2.6s ease-in-out infinite;
+      animation: greenNeonGlow 2.6s ease-in-out infinite;
     }
 
-    /* Top Header Bar */
-    .x4-top-head {
+    /* Header */
+    .x4-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(6, 24, 16, 0.85);
+      background: rgba(6, 25, 17, 0.88);
       border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 7px 10px;
       margin-bottom: 10px;
       cursor: grab;
       touch-action: none;
     }
 
-    .x4-top-head:active {
+    .x4-head:active {
       cursor: grabbing;
     }
 
@@ -167,7 +169,7 @@
       justify-content: center;
     }
 
-    .x4-brand-title {
+    .x4-title {
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
       font-weight: 900;
@@ -175,7 +177,7 @@
       color: #ecfdf5;
     }
 
-    .x4-online-pill {
+    .x4-live-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -183,7 +185,7 @@
       font-size: 8.5px;
       font-weight: 800;
       color: #34d399;
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.15);
       border: 1px solid rgba(52, 211, 153, 0.55);
       padding: 3px 8px;
       border-radius: 999px;
@@ -202,23 +204,23 @@
     }
 
     /* Lock Gate */
-    .x4-lock-box {
+    .x4-lock {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 9px;
     }
 
-    .x4-lock-logo {
-      width: 68px;
-      height: 68px;
+    .x4-lock-circle {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       padding: 2.5px;
       background: linear-gradient(135deg, #34d399, #059669);
       box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
     }
 
-    .x4-lock-logo-in {
+    .x4-lock-circle-in {
       width: 100%;
       height: 100%;
       border-radius: 50%;
@@ -228,7 +230,7 @@
       justify-content: center;
     }
 
-    .x4-lock-caption {
+    .x4-lock-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 9px;
       font-weight: 800;
@@ -236,7 +238,7 @@
       color: #6ee7b7;
     }
 
-    .x4-input-wrap {
+    .x4-key-wrap {
       width: 100%;
       background: rgba(3, 12, 8, 0.95);
       border: 1px solid rgba(52, 211, 153, 0.45);
@@ -244,7 +246,7 @@
       padding: 2px 10px;
     }
 
-    .x4-pass-input {
+    .x4-key-in {
       width: 100%;
       border: none;
       background: transparent;
@@ -257,14 +259,14 @@
       outline: none;
     }
 
-    .x4-btn-grid {
+    .x4-btn-pair {
       width: 100%;
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
       gap: 8px;
     }
 
-    .x4-btn-green {
+    .x4-btn-primary {
       border: none;
       border-radius: 12px;
       padding: 10px;
@@ -278,7 +280,7 @@
       cursor: pointer;
     }
 
-    .x4-btn-muted {
+    .x4-btn-sec {
       border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 12px;
       padding: 10px;
@@ -298,96 +300,89 @@
       min-height: 12px;
     }
 
-    /* Active Color Panel View */
-    .x4-panel-content {
+    /* New TAX-inspired Green Color Signal Layout (No clutter) */
+    .x4-main {
       display: flex;
       flex-direction: column;
       gap: 9px;
     }
 
-    /* Period & Next Period Box */
-    .x4-period-panel {
-      background: rgba(5, 18, 12, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.38);
-      border-radius: 14px;
-      padding: 8px 11px;
+    .x4-top-periods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .x4-mini-card {
+      background: rgba(5, 19, 13, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 13px;
+      padding: 7px 9px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
     }
 
-    .x4-p-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .x4-p-label {
+    .x4-mc-lbl {
       font-family: 'Orbitron', sans-serif;
-      font-size: 8.5px;
+      font-size: 7.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
       color: #6ee7b7;
+      letter-spacing: 0.7px;
     }
 
-    .x4-p-curr {
+    .x4-mc-num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 900;
-      letter-spacing: 1px;
       color: #ecfdf5;
+      letter-spacing: 0.8px;
     }
 
-    .x4-p-next {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 1px;
+    .x4-mc-num.next {
       color: #34d399;
-      text-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
     }
 
-    /* Signal & Timer Card */
-    .x4-signal-card {
-      background: rgba(5, 18, 12, 0.92);
-      border: 1px solid rgba(52, 211, 153, 0.42);
-      border-radius: 14px;
-      padding: 10px;
+    /* Center Hero Box: Circle Timer + Main Color & Number */
+    .x4-hero-box {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16), rgba(4, 15, 10, 0.96) 75%);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 12px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .x4-timer-ring {
-      width: 64px;
-      height: 64px;
+    .x4-ring-timer {
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
-      border: 2.5px solid #34d399;
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.35), inset 0 0 10px rgba(16, 185, 129, 0.25);
+      border: 3px solid #34d399;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.35), inset 0 0 12px rgba(16, 185, 129, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      background: rgba(2, 10, 6, 0.85);
+      background: rgba(2, 10, 6, 0.9);
     }
 
-    .x4-timer-num {
+    .x4-ring-sec {
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: #ecfdf5;
     }
 
-    .x4-timer-sub {
+    .x4-ring-sub {
       font-size: 7.5px;
       font-weight: 700;
       color: #6ee7b7;
-      margin-top: 1px;
     }
 
-    .x4-signal-right {
+    .x4-hero-right {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -395,240 +390,206 @@
       gap: 5px;
     }
 
-    .x4-sig-head {
+    .x4-hero-tag {
       font-family: 'Orbitron', sans-serif;
       font-size: 8px;
       font-weight: 800;
-      letter-spacing: 0.9px;
       color: #6ee7b7;
+      letter-spacing: 0.9px;
     }
 
-    .x4-color-pill {
+    .x4-signal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .x4-num-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      padding: 4px 13px;
-      border-radius: 10px;
-    }
-
-    .pill-green {
-      color: #4ade80;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1.5px solid #4ade80;
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.4);
-    }
-
-    .pill-red {
-      color: #f87171;
-      background: rgba(239, 68, 68, 0.18);
-      border: 1.5px solid #f87171;
-      box-shadow: 0 0 14px rgba(248, 113, 113, 0.4);
-    }
-
-    .pill-violet {
-      color: #e879f9;
-      background: rgba(192, 132, 252, 0.18);
-      border: 1.5px solid #e879f9;
-      box-shadow: 0 0 14px rgba(232, 121, 249, 0.4);
-    }
-
-    /* 0-9 Color Balls */
-    .x4-balls-wrap {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      background: rgba(5, 18, 12, 0.9);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      border-radius: 14px;
-      padding: 9px 7px;
-      justify-items: center;
-    }
-
-    .x4-ball {
-      width: 31px;
-      height: 31px;
-      border-radius: 50%;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11.5px;
+      font-size: 18px;
       font-weight: 900;
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.58;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
     }
 
-    .ball-green {
+    .x4-color-word {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 11px;
+    }
+
+    .sig-green {
+      color: #4ade80;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.42);
+    }
+
+    .sig-red {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.42);
+    }
+
+    .sig-violet {
+      color: #e879f9;
+      background: rgba(192, 132, 252, 0.18);
+      border: 1.5px solid #e879f9;
+      box-shadow: 0 0 14px rgba(232, 121, 249, 0.42);
+    }
+
+    .nb-green {
       background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 70%, #052e16 100%);
       border: 1.5px solid #4ade80;
     }
 
-    .ball-red {
+    .nb-red {
       background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 70%, #450a0a 100%);
       border: 1.5px solid #f87171;
     }
 
-    .ball-vr {
-      background: linear-gradient(135deg, #c084fc 50%, #dc2626 50%);
+    .nb-violet {
+      background: radial-gradient(circle at 30% 25%, #e879f9, #9333ea 70%, #2e1065 100%);
       border: 1.5px solid #e879f9;
-    }
-
-    .ball-vg {
-      background: linear-gradient(135deg, #c084fc 50%, #16a34a 50%);
-      border: 1.5px solid #e879f9;
-    }
-
-    .x4-ball.active-ball {
-      opacity: 1;
-      transform: scale(1.18);
-      border-color: #ffffff;
-      box-shadow: 0 0 14px #ffffff, 0 0 22px rgba(52, 211, 153, 0.85);
-      z-index: 2;
     }
 
     /* Big / Small Bar */
-    .x4-bs-strip {
+    .x4-size-card {
+      background: rgba(5, 19, 13, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.42);
+      border-radius: 13px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(6, 24, 16, 0.92);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 12px;
-      padding: 7px 12px;
     }
 
-    .x4-bs-lbl {
+    .x4-size-lbl {
       font-family: 'Orbitron', sans-serif;
       font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 1px;
       color: #6ee7b7;
+      letter-spacing: 1px;
     }
 
-    .x4-bs-val {
+    .x4-size-val {
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #34d399;
       text-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
     }
-
-    .x4-bs-val.small-mode {
-      color: #a7f3d0;
-    }
   </style>
 </head>
 <body>
 
-  <div class="x4-green-bg"></div>
+  <div class="x4-bg"></div>
 
   <template id="x4LogoTpl">
     <svg class="x4-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="x4EmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="x4EmG" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#a7f3d0" />
           <stop offset="55%" stop-color="#34d399" />
           <stop offset="100%" stop-color="#10b981" />
         </linearGradient>
       </defs>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4EmGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4EmG)" stroke-width="2.2" stroke-dasharray="10 5" />
       <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#6ee7b7" />
-      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4EmGrad)" stroke-width="3.2" />
-      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ecfdf5" stroke="url(#x4EmGrad)" stroke-width="1">ST</text>
-      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4EmGrad)">TEAM</text>
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4EmG)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ecfdf5" stroke="url(#x4EmG)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4EmG)">TEAM</text>
     </svg>
   </template>
 
-  <!-- Floating ST TEAM Bubble -->
+  <!-- Floating Bubble -->
   <div class="x4-bubble" id="x4Bubble">
-    <div class="x4-bubble-inner" id="x4BubbleLogo"></div>
+    <div class="x4-bubble-in" id="x4BubbleLogo"></div>
   </div>
 
-  <!-- Single Movable Emerald Color Panel -->
-  <div class="x4-panel-outer" id="x4Panel">
-    <div class="x4-panel-card" id="x4QuakeCard">
+  <!-- Movable Panel Shell -->
+  <div class="x4-drag-shell" id="x4Shell">
+    <!-- Quake Box -->
+    <div class="x4-quake-box" id="x4QuakeBox">
 
-      <div class="x4-top-head" id="x4DragHead">
+      <div class="x4-head" id="x4DragHead">
         <div class="x4-brand">
           <div class="x4-mini-ring">
             <div class="x4-mini-core" id="x4HeadLogo"></div>
           </div>
-          <div class="x4-brand-title">ST-TEAM-X4</div>
+          <div class="x4-title">ST-TEAM-X4</div>
         </div>
-        <span class="x4-online-pill"><span class="x4-dot"></span>ONLINE</span>
+        <span class="x4-live-pill"><span class="x4-dot"></span>ONLINE</span>
       </div>
 
       <!-- Lock Gate -->
-      <div id="x4LockView" class="x4-lock-box">
-        <div class="x4-lock-logo">
-          <div class="x4-lock-logo-in" id="x4LockLogo"></div>
+      <div id="x4LockView" class="x4-lock">
+        <div class="x4-lock-circle">
+          <div class="x4-lock-circle-in" id="x4LockLogo"></div>
         </div>
 
-        <div class="x4-lock-caption">ENTER ACCESS KEY</div>
+        <div class="x4-lock-lbl">ENTER ACCESS KEY</div>
 
-        <div class="x4-input-wrap">
-          <input type="password" id="x4PassInput" class="x4-pass-input" placeholder="ENTER ACCESS KEY" />
+        <div class="x4-key-wrap">
+          <input type="password" id="x4PassInput" class="x4-key-in" placeholder="ENTER ACCESS KEY" />
         </div>
 
-        <div class="x4-btn-grid">
-          <button class="x4-btn-green" onclick="unlockX4()">UNLOCK</button>
-          <button class="x4-btn-muted" onclick="toggleX4()">HIDE</button>
+        <div class="x4-btn-pair">
+          <button class="x4-btn-primary" onclick="unlockX4()">UNLOCK</button>
+          <button class="x4-btn-sec" onclick="toggleX4()">HIDE</button>
         </div>
 
         <div class="x4-err" id="x4Err"></div>
       </div>
 
-      <!-- Color Panel View -->
-      <div id="x4MainView" class="x4-panel-content hidden">
+      <!-- Main Green Color Panel -->
+      <div id="x4MainView" class="x4-main hidden">
 
-        <div class="x4-period-panel">
-          <div class="x4-p-row">
-            <span class="x4-p-label">PERIOD ID</span>
-            <span class="x4-p-curr" id="x4PeriodNow">1050941</span>
+        <div class="x4-top-periods">
+          <div class="x4-mini-card">
+            <span class="x4-mc-lbl">PERIOD ID</span>
+            <span class="x4-mc-num" id="x4PeriodNow">1050941</span>
           </div>
-          <div class="x4-p-row">
-            <span class="x4-p-label">NEXT PERIOD</span>
-            <span class="x4-p-next" id="x4PeriodNext">1050942</span>
-          </div>
-        </div>
-
-        <div class="x4-signal-card">
-          <div class="x4-timer-ring">
-            <div class="x4-timer-num" id="x4TimerText">00:30</div>
-            <div class="x4-timer-sub">Time Left</div>
-          </div>
-
-          <div class="x4-signal-right">
-            <span class="x4-sig-head">COLOR SIGNAL</span>
-            <span class="x4-color-pill pill-green" id="x4ColorBadge">GREEN</span>
+          <div class="x4-mini-card">
+            <span class="x4-mc-lbl">NEXT PERIOD</span>
+            <span class="x4-mc-num next" id="x4PeriodNext">1050942</span>
           </div>
         </div>
 
-        <div class="x4-balls-wrap" id="x4BallsGrid">
-          <div class="x4-ball ball-vr" data-n="0">0</div>
-          <div class="x4-ball ball-green" data-n="1">1</div>
-          <div class="x4-ball ball-red" data-n="2">2</div>
-          <div class="x4-ball ball-green" data-n="3">3</div>
-          <div class="x4-ball ball-red" data-n="4">4</div>
-          <div class="x4-ball ball-vg" data-n="5">5</div>
-          <div class="x4-ball ball-red" data-n="6">6</div>
-          <div class="x4-ball ball-green" data-n="7">7</div>
-          <div class="x4-ball ball-red" data-n="8">8</div>
-          <div class="x4-ball ball-green" data-n="9">9</div>
+        <div class="x4-hero-box">
+          <div class="x4-ring-timer">
+            <div class="x4-ring-sec" id="x4TimerSec">00:30</div>
+            <div class="x4-ring-sub">Time Left</div>
+          </div>
+
+          <div class="x4-hero-right">
+            <span class="x4-hero-tag">CURRENT SIGNAL</span>
+            <div class="x4-signal-row">
+              <div class="x4-num-badge nb-green" id="x4NumBadge">7</div>
+              <div class="x4-color-word sig-green" id="x4ColorWord">GREEN</div>
+            </div>
+          </div>
         </div>
 
-        <div class="x4-bs-strip">
-          <span class="x4-bs-lbl">SIZE SIGNAL</span>
-          <span class="x4-bs-val" id="x4BsVal">BIG</span>
+        <div class="x4-size-card">
+          <span class="x4-size-lbl">SIZE SIGNAL</span>
+          <span class="x4-size-val" id="x4SizeVal">BIG</span>
         </div>
 
-        <div class="x4-btn-grid">
-          <button class="x4-btn-green" onclick="syncNowQuake()">AUTO SYNC</button>
-          <button class="x4-btn-muted" onclick="toggleX4()">HIDE</button>
+        <div class="x4-btn-pair">
+          <button class="x4-btn-primary" onclick="syncNowQuake()">AUTO SYNC</button>
+          <button class="x4-btn-sec" onclick="toggleX4()">HIDE</button>
         </div>
 
       </div>
@@ -653,29 +614,28 @@
       return String(1000000 + (slot % 8999999));
     }
 
-    function getColorInfo(num) {
+    function getColorPack(num) {
       if (num === 0 || num === 5) {
-        return { name: 'VIOLET', pillCls: 'x4-color-pill pill-violet' };
+        return { word: 'VIOLET', wordCls: 'x4-color-word sig-violet', numCls: 'x4-num-badge nb-violet' };
       }
       if (num % 2 === 0) {
-        return { name: 'RED', pillCls: 'x4-color-pill pill-red' };
+        return { word: 'RED', wordCls: 'x4-color-word sig-red', numCls: 'x4-num-badge nb-red' };
       }
-      return { name: 'GREEN', pillCls: 'x4-color-pill pill-green' };
+      return { word: 'GREEN', wordCls: 'x4-color-word sig-green', numCls: 'x4-num-badge nb-green' };
     }
 
     function calcSignal(slot) {
       const num = Math.abs((slot * 13 + 7) % 10);
-      const bs = num >= 5 ? 'BIG' : 'SMALL';
-      return { num, bs };
+      const size = num >= 5 ? 'BIG' : 'SMALL';
+      return { num, size };
     }
 
-    /* Earthquake tremor every ~2.5 seconds */
-    function triggerQuake() {
-      const card = document.getElementById('x4QuakeCard');
-      if (!card) return;
-      card.classList.remove('quake-shake');
-      void card.offsetWidth;
-      card.classList.add('quake-shake');
+    function runEarthQuake() {
+      const box = document.getElementById('x4QuakeBox');
+      if (!box) return;
+      box.classList.remove('quake-now');
+      void box.offsetWidth;
+      box.classList.add('quake-now');
     }
 
     function mountLogos() {
@@ -690,7 +650,7 @@
     }
 
     function toggleX4() {
-      document.getElementById('x4Panel').classList.toggle('hidden');
+      document.getElementById('x4Shell').classList.toggle('hidden');
     }
 
     function unlockX4() {
@@ -708,39 +668,31 @@
       syncEngine(true);
     }
 
-    function highlightBall(num) {
-      const balls = document.querySelectorAll('#x4BallsGrid .x4-ball');
-      balls.forEach(b => {
-        if (Number(b.dataset.n) === num) b.classList.add('active-ball');
-        else b.classList.remove('active-ball');
-      });
-    }
-
     function renderSlot(slot, doQuake) {
       document.getElementById('x4PeriodNow').textContent = getShortPeriod(slot);
       document.getElementById('x4PeriodNext').textContent = getShortPeriod(slot + 1);
 
       const d = calcSignal(slot);
-      const col = getColorInfo(d.num);
+      const pack = getColorPack(d.num);
 
-      const badge = document.getElementById('x4ColorBadge');
-      badge.textContent = col.name;
-      badge.className = col.pillCls;
+      const nb = document.getElementById('x4NumBadge');
+      nb.textContent = String(d.num);
+      nb.className = pack.numCls;
 
-      highlightBall(d.num);
+      const cw = document.getElementById('x4ColorWord');
+      cw.textContent = pack.word;
+      cw.className = pack.wordCls;
 
-      const bsEl = document.getElementById('x4BsVal');
-      bsEl.textContent = d.bs;
-      bsEl.className = d.bs === 'SMALL' ? 'x4-bs-val small-mode' : 'x4-bs-val';
+      document.getElementById('x4SizeVal').textContent = d.size;
 
-      if (doQuake) triggerQuake();
+      if (doQuake) runEarthQuake();
     }
 
     function syncEngine(initial = false) {
       const { slot, rem } = getWorldSlot();
-      const tEl = document.getElementById('x4TimerText');
-      if (tEl) {
-        tEl.textContent = `00:${String(rem).padStart(2, '0')}`;
+      const ts = document.getElementById('x4TimerSec');
+      if (ts) {
+        ts.textContent = `00:${String(rem).padStart(2, '0')}`;
       }
 
       if (slot !== lastSlot) {
@@ -753,7 +705,7 @@
     function syncNowQuake() {
       lastSlot = -1;
       syncEngine(false);
-      triggerQuake();
+      runEarthQuake();
     }
 
     function attachDrag(el, handle, onTap) {
@@ -815,16 +767,16 @@
       mountLogos();
 
       const bubble = document.getElementById('x4Bubble');
-      const panel = document.getElementById('x4Panel');
+      const shell = document.getElementById('x4Shell');
       const head = document.getElementById('x4DragHead');
 
       attachDrag(bubble, bubble, toggleX4);
-      attachDrag(panel, head, null);
+      attachDrag(shell, head, null);
 
       bubble.setXY(14, 65);
-      panel.setXY(
-        Math.max(8, (window.innerWidth - panel.offsetWidth) / 2),
-        Math.max(8, (window.innerHeight - panel.offsetHeight) / 2)
+      shell.setXY(
+        Math.max(8, (window.innerWidth - shell.offsetWidth) / 2),
+        Math.max(8, (window.innerHeight - shell.offsetHeight) / 2)
       );
 
       if (localStorage.getItem('st_x4_unlocked') === '1') {
@@ -834,7 +786,7 @@
 
       syncEngine(true);
       setInterval(() => syncEngine(false), 1000);
-      setInterval(triggerQuake, 2500);
+      setInterval(runEarthQuake, 2500);
     })();
   </script>
 </body>
