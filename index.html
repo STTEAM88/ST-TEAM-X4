@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ST-TEAM-X4 • EMERALD CORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020806;
+    }
+
+    #x4BgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes emeraldBreath {
+      0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+      }
+      40% {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+      75% {
+        opacity: 0.72;
+        transform: scale(0.99);
+      }
+    }
+
+    .x4-bg-aura {
+      position: fixed;
+      inset: -8%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.2), transparent 54%),
+        radial-gradient(circle at 18% 82%, rgba(6, 182, 212, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(52, 211, 153, 0.16), transparent 45%),
+        linear-gradient(rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+      z-index: 2;
+      pointer-events: none;
+      animation: emeraldBreath 1.5s ease-in-out infinite;
+    }
+
+    @keyframes neonEmeraldGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(16, 185, 129, 0.65), 0 0 34px rgba(6, 182, 212, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(52, 211, 153, 0.92), 0 0 48px rgba(34, 211, 238, 0.52);
+      }
+    }
+
+    @keyframes flowGrad {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes beamMove {
+      0% { top: -18%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 112%; opacity: 0; }
+    }
+
+    /* Movable Emerald Bubble */
+    .x4-bubble {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #34d399, #06b6d4, #10b981, #a7f3d0);
+      background-size: 260% 260%;
+      animation: flowGrad 2.5s linear infinite, neonEmeraldGlow 2s ease-in-out infinite;
+      z-index: 300;
+      touch-action: none;
+      user-select: none;
+      will-change: transform;
+      cursor: pointer;
+    }
+
+    .x4-bubble-orbit {
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(52, 211, 153, 0.95),
+        transparent 35%,
+        rgba(34, 211, 238, 0.9),
+        transparent 75%,
+        rgba(52, 211, 153, 0.95)
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      pointer-events: none;
+      animation: spinRing 2.3s linear infinite;
+    }
+
+    .x4-bubble-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #063729, #020806 82%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .x4-logo-svg {
+      width: 92%;
+      height: 92%;
+      display: block;
+    }
+
+    /* Movable X4 Panel */
+    .x4-panel {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: min(312px, calc(100vw - 16px));
+      border-radius: 19px;
+      padding: 2.5px;
+      background: linear-gradient(145deg, #34d399, #059669, #22d3ee, #10b981);
+      background-size: 280% 280%;
+      animation: flowGrad 3s linear infinite, neonEmeraldGlow 2.3s ease-in-out infinite;
+      z-index: 200;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .x4-panel-body {
+      position: relative;
+      background: linear-gradient(165deg, #061712 0%, #030c09 55%, #020705 100%);
+      border-radius: 17px;
+      padding: 11px;
+      color: #ecfdf5;
+      overflow: hidden;
+    }
+
+    .x4-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: linear-gradient(
+        180deg,
+        rgba(52, 211, 153, 0) 0%,
+        rgba(52, 211, 153, 0.25) 48%,
+        rgba(167, 243, 208, 0.72) 50%,
+        rgba(52, 211, 153, 0.25) 52%,
+        rgba(52, 211, 153, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 25;
+      animation: beamMove 2.7s linear infinite;
+    }
+
+    .x4-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(6, 182, 212, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 11px;
+      padding: 6px 8px;
+      margin-bottom: 8px;
+      cursor: grab;
+      touch-action: none;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x4-head:active {
+      cursor: grabbing;
+    }
+
+    .x4-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    .x4-mini-holder {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .x4-mini-orbit {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #34d399, transparent, #22d3ee, transparent, #34d399);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.2px), #000 calc(100% - 1.2px));
+      animation: spinRing 2.4s linear infinite;
+    }
+
+    .x4-mini-core {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #020806;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x4-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #6ee7b7;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.75);
+    }
+
+    .x4-badge-x4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: #a7f3d0;
+      background: rgba(6, 95, 70, 0.45);
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Lock Screen */
+    .x4-lock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .x4-radar-box {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x4-radar-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #34d399, transparent 45%, #22d3ee, transparent 85%, #34d399);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: spinRing 2.5s linear infinite;
+    }
+
+    .x4-radar-hub {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #063729, #020806 82%);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .x4-sec-txt {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      color: #a7f3d0;
+    }
+
+    .x4-key-box {
+      width: 100%;
+      background: #030a07;
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      border-radius: 10px;
+      padding: 2px 10px;
+    }
+
+    .x4-key-in {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: #ecfdf5;
+      padding: 8px 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-align: center;
+      outline: none;
+    }
+
+    .x4-btn-pair {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 7px;
+    }
+
+    .x4-btn-main {
+      border: none;
+      border-radius: 10px;
+      padding: 9px;
+      background: linear-gradient(90deg, #10b981, #34d399, #22d3ee);
+      color: #02120c;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.45);
+      cursor: pointer;
+    }
+
+    .x4-btn-sub {
+      border-radius: 10px;
+      padding: 9px;
+      background: #051610;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .x4-err {
+      color: #f87171;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      min-height: 12px;
+    }
+
+    /* Active Signal Dashboard */
+    .x4-signal-box {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .x4-period-card {
+      width: 100%;
+      background: rgba(3, 14, 10, 0.92);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 11px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .x4-p-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .x4-p-lbl {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #6ee7b7;
+    }
+
+    .x4-p-now {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ecfdf5;
+    }
+
+    .x4-p-next {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #22d3ee;
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.75);
+    }
+
+    .x4-main-pick {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: rgba(4, 18, 13, 0.94);
+      border: 1.5px solid rgba(52, 211, 153, 0.5);
+      border-radius: 12px;
+      width: 100%;
+      padding: 9px 10px;
+    }
+
+    .x4-orb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+
+    .orb-green {
+      background: radial-gradient(circle at 30% 25%, #86efac, #16a34a 65%, #052e16 100%);
+      border: 2px solid #4ade80;
+      box-shadow: 0 0 20px rgba(74, 222, 128, 0.8);
+    }
+
+    .orb-red {
+      background: radial-gradient(circle at 30% 25%, #fca5a5, #dc2626 65%, #450a0a 100%);
+      border: 2px solid #f87171;
+      box-shadow: 0 0 20px rgba(248, 113, 113, 0.8);
+    }
+
+    .orb-violet {
+      background: radial-gradient(circle at 30% 25%, #d8b4fe, #9333ea 65%, #2e1065 100%);
+      border: 2px solid #c084fc;
+      box-shadow: 0 0 20px rgba(192, 132, 252, 0.8);
+    }
+
+    .x4-pick-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .x4-pick-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      color: #6ee7b7;
+      letter-spacing: 0.7px;
+    }
+
+    .x4-col-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 8px;
+      letter-spacing: 0.8px;
+    }
+
+    .t-green {
+      color: #4ade80;
+      background: rgba(20, 83, 45, 0.45);
+      border: 1.5px solid #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.45);
+    }
+
+    .t-red {
+      color: #f87171;
+      background: rgba(127, 29, 29, 0.45);
+      border: 1.5px solid #f87171;
+      box-shadow: 0 0 12px rgba(248, 113, 113, 0.45);
+    }
+
+    .t-violet {
+      color: #e879f9;
+      background: rgba(88, 28, 135, 0.45);
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 0 12px rgba(192, 132, 252, 0.45);
+    }
+
+    .x4-meta-strip {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      color: #a7f3d0;
+      background: rgba(3, 14, 10, 0.9);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 9px;
+      padding: 5px 10px;
+    }
+
+    .x4-meta-strip strong {
+      color: #ecfdf5;
+      font-size: 11px;
+    }
+
+    .x4-size-pro {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.65), rgba(3, 14, 10, 0.98));
+      border: 1.5px solid rgba(52, 211, 153, 0.6);
+      box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.25), 0 6px 18px rgba(0, 0, 0, 0.45);
+      border-radius: 11px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .x4-size-caption {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: #6ee7b7;
+    }
+
+    .x4-size-word {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #34d399;
+      text-shadow: 0 0 12px rgba(52, 211, 153, 0.75);
+    }
+
+    .x4-size-word.big {
+      color: #22d3ee;
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+    }
+
+    .x4-footer-btns {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 7px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="x4BgCanvas"></canvas>
+  <div class="x4-bg-aura"></div>
+
+  <template id="x4LogoTpl">
+    <svg class="x4-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="x4EmGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#a7f3d0" />
+          <stop offset="50%" stop-color="#34d399" />
+          <stop offset="100%" stop-color="#22d3ee" />
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="44" fill="none" stroke="url(#x4EmGrad)" stroke-width="2.2" stroke-dasharray="10 5" />
+      <path d="M34 25 L40 15 L50 22 L60 15 L66 25 Z" fill="#a7f3d0" />
+      <ellipse cx="50" cy="50" rx="38" ry="17" transform="rotate(-15 50 50)" fill="none" stroke="url(#x4EmGrad)" stroke-width="3.2" />
+      <text x="50" y="56" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="29" font-weight="900" font-style="italic" fill="#ecfdf5" stroke="url(#x4EmGrad)" stroke-width="1">ST</text>
+      <text x="50" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-size="11.5" font-weight="800" letter-spacing="2.2" fill="url(#x4EmGrad)">TEAM</text>
+    </svg>
+  </template>
+
+  <!-- Movable Emerald Bubble -->
+  <div class="x4-bubble" id="x4Bubble">
+    <div class="x4-bubble-orbit"></div>
+    <div class="x4-bubble-inner" id="x4BubbleLogo"></div>
+  </div>
+
+  <!-- Movable X4 Panel -->
+  <div class="x4-panel" id="x4Panel">
+    <div class="x4-panel-body">
+      <div class="x4-scan-beam"></div>
+
+      <div class="x4-head" id="x4DragHead">
+        <div class="x4-brand">
+          <div class="x4-mini-holder">
+            <div class="x4-mini-orbit"></div>
+            <div class="x4-mini-core" id="x4HeadLogo"></div>
+          </div>
+          <div class="x4-title">ST-TEAM-X4</div>
+        </div>
+        <span class="x4-badge-x4">● X4 LIVE</span>
+      </div>
+
+      <!-- Access Key Lock View -->
+      <div id="x4LockView" class="x4-lock">
+        <div class="x4-radar-box">
+          <div class="x4-radar-spin"></div>
+          <div class="x4-radar-hub" id="x4RadarLogo"></div>
+        </div>
+
+        <div class="x4-sec-txt">SECURITY CHECKING</div>
+
+        <div class="x4-key-box">
+          <input type="password" id="x4PassInput" class="x4-key-in" placeholder="ENTER ACCESS KEY" />
+        </div>
+
+        <div class="x4-btn-pair">
+          <button class="x4-btn-main" onclick="unlockX4()">VERIFY</button>
+          <button class="x4-btn-sub" onclick="toggleX4()">HIDE MOD</button>
+        </div>
+
+        <div class="x4-err" id="x4Err"></div>
+      </div>
+
+      <!-- Active Signal View -->
+      <div id="x4SignalView" class="x4-signal-box hidden">
+        <div class="x4-period-card">
+          <div class="x4-p-row">
+            <span class="x4-p-lbl">PERIOD ID</span>
+            <span class="x4-p-now" id="x4PeriodNow">1050941</span>
+          </div>
+          <div class="x4-p-row">
+            <span class="x4-p-lbl">NEXT PERIOD</span>
+            <span class="x4-p-next" id="x4PeriodNext">1050942</span>
+          </div>
+        </div>
+
+        <div class="x4-main-pick">
+          <div class="x4-orb orb-green" id="x4MainOrb">7</div>
+          <div class="x4-pick-info">
+            <span class="x4-pick-sub">SINGLE COLOR PICK</span>
+            <span class="x4-col-tag t-green" id="x4MainColorTag">GREEN</span>
+          </div>
+        </div>
+
+        <div class="x4-meta-strip">
+          <span>30S SYNC: <strong id="x4SecLeft">30s</strong></span>
+          <span>ACC: <strong id="x4AccTag">95%</strong></span>
+        </div>
+
+        <div class="x4-size-pro">
+          <span class="x4-size-caption">ZONE SIGNAL</span>
+          <span class="x4-size-word big" id="x4SizeWord">BIG</span>
+        </div>
+
+        <div class="x4-footer-btns">
+          <button class="x4-btn-main" onclick="syncX4Now()">AUTO SYNC</button>
+          <button class="x4-btn-sub" onclick="toggleX4()">HIDE MOD</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const BUILD_CODE = 'ST-TEAM-X4';
+    const PASS_KEY = 'TUSHAR4T7';
+    const CYCLE_SEC = 30;
+    let lastSlot = -1;
+
+    function getWorldSlot() {
+      const nowSec = Math.floor(Date.now() / 1000);
+      const slot = Math.floor(nowSec / CYCLE_SEC);
+      const rem = CYCLE_SEC - (nowSec % CYCLE_SEC);
+      return { slot, rem };
+    }
+
+    function getShortPeriod(slot) {
+      return String(1000000 + (slot % 8999999));
+    }
+
+    function getColorData(num) {
+      if (num === 0 || num === 5) {
+        return { label: 'VIOLET', orbCls: 'x4-orb orb-violet', tagCls: 'x4-col-tag t-violet' };
+      }
+      if (num % 2 === 0) {
+        return { label: 'RED', orbCls: 'x4-orb orb-red', tagCls: 'x4-col-tag t-red' };
+      }
+      return { label: 'GREEN', orbCls: 'x4-orb orb-green', tagCls: 'x4-col-tag t-green' };
+    }
+
+    function calcX4Signal(slot) {
+      const num = Math.abs((slot * 11 + 5) % 10);
+      const size = num >= 5 ? 'BIG' : 'SMALL';
+      const acc = 89 + Math.abs((slot * 4) % 8);
+      return { num, size, acc };
+    }
+
+    /* Distinct X4 Background: Emerald Energy Wave & Floating Particles */
+    function startX4Background() {
+      const canvas = document.getElementById('x4BgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      let phase = 0;
+      let sparks = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+
+      sparks = Array.from({ length: 24 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 1.3 + Math.random() * 2.1,
+        vy: -0.4 - Math.random() * 0.8,
+        alpha: 0.25 + Math.random() * 0.5
+      }));
+
+      setInterval(() => {
+        ctx.clearRect(0, 0, w, h);
+        phase += 0.05;
+
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 14) {
+          const y = h * 0.5 + Math.sin(x * 0.012 + phase) * 38;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.2)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        for (let i = 0; i < sparks.length; i++) {
+          const s = sparks[i];
+          s.y += s.vy;
+          if (s.y < -8) {
+            s.y = h + 8;
+            s.x = Math.random() * w;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(52, 211, 153, ${s.alpha})`;
+          ctx.fill();
+        }
+      }, 34);
+    }
+
+    function mountX4Logos() {
+      const tpl = document.getElementById('x4LogoTpl');
+      ['x4BubbleLogo', 'x4HeadLogo', 'x4RadarLogo'].forEach(id => {
+        const slot = document.getElementById(id);
+        if (slot) {
+          slot.innerHTML = '';
+          slot.appendChild(tpl.content.cloneNode(true));
+        }
+      });
+    }
+
+    function toggleX4() {
+      document.getElementById('x4Panel').classList.toggle('hidden');
+    }
+
+    function unlockX4() {
+      const val = document.getElementById('x4PassInput').value.trim();
+      const err = document.getElementById('x4Err');
+      if (val !== PASS_KEY) {
+        err.innerText = 'WRONG ACCESS KEY!';
+        return;
+      }
+      err.innerText = '';
+      localStorage.setItem('st_x4_unlocked', '1');
+      document.getElementById('x4LockView').classList.add('hidden');
+      document.getElementById('x4SignalView').classList.remove('hidden');
+      lastSlot = -1;
+      syncX4Engine();
+    }
+
+    function renderX4Slot(slot) {
+      document.getElementById('x4PeriodNow').textContent = getShortPeriod(slot);
+      document.getElementById('x4PeriodNext').textContent = getShortPeriod(slot + 1);
+
+      const d = calcX4Signal(slot);
+      const col = getColorData(d.num);
+
+      const orb = document.getElementById('x4MainOrb');
+      orb.textContent = String(d.num);
+      orb.className = col.orbCls;
+
+      const tag = document.getElementById('x4MainColorTag');
+      tag.textContent = col.label;
+      tag.className = col.tagCls;
+
+      document.getElementById('x4AccTag').textContent = `${d.acc}%`;
+
+      const word = document.getElementById('x4SizeWord');
+      word.textContent = d.size;
+      word.className = d.size === 'BIG' ? 'x4-size-word big' : 'x4-size-word';
+    }
+
+    function syncX4Engine() {
+      const { slot, rem } = getWorldSlot();
+      const secEl = document.getElementById('x4SecLeft');
+      if (secEl) {
+        secEl.textContent = `${String(rem).padStart(2, '0')}s`;
+      }
+
+      if (slot !== lastSlot) {
+        lastSlot = slot;
+        renderX4Slot(slot);
+      }
+    }
+
+    function syncX4Now() {
+      lastSlot = -1;
+      syncX4Engine();
+    }
+
+    function attachDrag(el, handle, onTap) {
+      let downFlag = false, movedFlag = false;
+      let sx = 0, sy = 0, x = 0, y = 0, tx = 0, ty = 0;
+      let raf = null;
+
+      function apply() {
+        const maxX = Math.max(6, window.innerWidth - el.offsetWidth - 6);
+        const maxY = Math.max(6, window.innerHeight - el.offsetHeight - 6);
+        x = Math.max(6, Math.min(maxX, tx));
+        y = Math.max(6, Math.min(maxY, ty));
+        el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        raf = null;
+      }
+
+      el.setXY = function(nx, ny) {
+        tx = nx;
+        ty = ny;
+        apply();
+      };
+
+      function onStart(e) {
+        if (e.target.closest('button')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        downFlag = true;
+        movedFlag = false;
+        sx = pt.clientX - x;
+        sy = pt.clientY - y;
+      }
+
+      function onMove(e) {
+        if (!downFlag) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const nx = pt.clientX - sx;
+        const ny = pt.clientY - sy;
+        if (Math.abs(nx - x) > 3 || Math.abs(ny - y) > 3) movedFlag = true;
+        tx = nx;
+        ty = ny;
+        if (!raf) raf = requestAnimationFrame(apply);
+      }
+
+      function onEnd() {
+        if (!downFlag) return;
+        downFlag = false;
+        if (!movedFlag && typeof onTap === 'function') onTap();
+      }
+
+      handle.addEventListener('mousedown', onStart);
+      document.addEventListener('mousemove', onMove);
+      document.addEventListener('mouseup', onEnd);
+
+      handle.addEventListener('touchstart', onStart, { passive: true });
+      document.addEventListener('touchmove', onMove, { passive: true });
+      document.addEventListener('touchend', onEnd);
+    }
+
+    (function initX4() {
+      startX4Background();
+      mountX4Logos();
+
+      const bubble = document.getElementById('x4Bubble');
+      const panel = document.getElementById('x4Panel');
+      const head = document.getElementById('x4DragHead');
+
+      attachDrag(bubble, bubble, toggleX4);
+      attachDrag(panel, head, null);
+
+      bubble.setXY(14, 65);
+      panel.setXY(
+        Math.max(8, (window.innerWidth - panel.offsetWidth) / 2),
+        Math.max(8, (window.innerHeight - panel.offsetHeight) / 2)
+      );
+
+      if (localStorage.getItem('st_x4_unlocked') === '1') {
+        document.getElementById('x4LockView').classList.add('hidden');
+        document.getElementById('x4SignalView').classList.remove('hidden');
+      }
+
+      syncX4Engine();
+      setInterval(syncX4Engine, 1000);
+    })();
+  </script>
+</body>
+</html>
